@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lịch Phụng Vụ Công Giáo Việt Nam (2027 - 2031)</title>
+  <meta name="description" content="Ứng dụng PWA Lịch Phụng Vụ Công Giáo Việt Nam 5 năm từ 2027 đến 2031." />
+  <meta name="theme-color" content="#b48a3e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Lịch Công Giáo" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif"', 'Georgia', 'serif'],
+          },
+          colors: {
+            gold: {
+              50: '#fbf7ed',
+              100: '#f5ebd1',
+              200: '#e9d39d',
+              300: '#dbb664',
+              400: '#c99c3f',
+              500: '#b48a3e',
+              600: '#936c2e',
+              700: '#755226',
+              800: '#614324',
+              900: '#533921',
+            },
+            liturgy: {
+              red: '#9b1c1c',
+              purple: '#5b21b6',
+              green: '#166534',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & Noto Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(180, 138, 62, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(180, 138, 62, 0.6);
+    }
+    /* Gradient Tím/Trắng cho Thứ Bảy Tuần Thánh */
+    .swatch-purple-white {
+      background: linear-gradient(135deg, #6d28d9 0%, #6d28d9 48%, #f8fafc 52%, #ffffff 100%);
+    }
+    .badge-purple-white {
+      background: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 50%, #e9d39d 100%);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-[#faf8f3] text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#faf8f3]/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-gold-200/60 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i class="ph-bold ph-cross text-xl"></i>
+          </div>
+          <div>
+            <h1 class="font-serif font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-tight">
+              Lịch Phụng Vụ Công Giáo
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <span>Việt Nam • 2027 – 2031</span>
+              <span class="hidden sm:inline-block w-1 h-1 rounded-full bg-gold-400"></span>
+              <span id="header-cycle-info" class="hidden sm:inline-block font-medium text-gold-700 dark:text-gold-300"></span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-patron-modal"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gold-100/80 hover:bg-gold-200/80 text-gold-900 dark:bg-gold-900/40 dark:hover:bg-gold-900/60 dark:text-gold-200 transition-colors"
+            title="Quản lý Ngày Bổn Mạng cá nhân"
+          >
+            <i class="ph-bold ph-heart text-sm"></i>
+            <span class="hidden sm:inline">Bổn Mạng</span>
+            <span id="patron-count-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-gold-500 text-white font-semibold">0</span>
+          </button>
+
+          <button
+            id="btn-install-pwa"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 hover:bg-slate-800 text-white dark:bg-gold-500 dark:hover:bg-gold-400 dark:text-slate-950 transition-colors shadow-sm"
+            title="Cài đặt ứng dụng PWA"
+          >
+            <i class="ph-bold ph-download-simple text-sm"></i>
+            <span class="hidden sm:inline">Cài đặt App</span>
+          </button>
+
+          <button
+            id="btn-theme-toggle"
+            class="p-2 rounded-xl border border-gold-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-gold-300 hover:bg-gold-50 dark:hover:bg-slate-800 transition-colors"
+            aria-label="Chuyển đổi giao diện sáng/tối"
+            title="Sáng / Tối"
+          >
+            <i id="theme-icon" class="ph-bold ph-moon text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Year Selector Bar -->
+      <div class="mt-3 flex items-center justify-between gap-3 flex-wrap">
+        <div id="year-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="year-cycle-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-gold-200 dark:border-slate-700 text-gold-800 dark:text-gold-300 shadow-sm">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 4 Key Dates Cards -->
+    <section aria-label="Các mốc phụng vụ chính">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="key-dates-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- View Mode Switcher Tabs -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-gold-200/70 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 w-full sm:w-auto">
+          <button
+            id="tab-btn-list"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm"
+          >
+            <i class="ph-bold ph-list-bullets"></i>
+            Danh sách lễ
+          </button>
+          <button
+            id="tab-btn-calendar"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+          >
+            <i class="ph-bold ph-calendar-blank"></i>
+            Lịch tháng
+          </button>
+          <button
+            id="tab-btn-word"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+          >
+            <i class="ph-bold ph-book-open-text"></i>
+            Lời Chúa
+          </button>
+        </div>
+
+        <div id="event-summary-count" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- TAB 1: DANH SÁCH LỄ -->
+      <div id="view-list" class="space-y-4">
+        <!-- Search & Filter Controls -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Tìm kiếm tên ngày lễ (vd: Phục Sinh, Giáng Sinh, Giuse...)"
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition"
+              />
+            </div>
+            <select
+              id="month-filter"
+              class="px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-400 transition"
+            >
+              <option value="all">Toàn năm (12 tháng)</option>
+              <option value="1">Tháng 1</option>
+              <option value="2">Tháng 2</option>
+              <option value="3">Tháng 3</option>
+              <option value="4">Tháng 4</option>
+              <option value="5">Tháng 5</option>
+              <option value="6">Tháng 6</option>
+              <option value="7">Tháng 7</option>
+              <option value="8">Tháng 8</option>
+              <option value="9">Tháng 9</option>
+              <option value="10">Tháng 10</option>
+              <option value="11">Tháng 11</option>
+              <option value="12">Tháng 12</option>
+            </select>
+          </div>
+
+          <!-- Quick Filter Chips -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Lọc nhanh:</span>
+            <button data-filter="all" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-gold-500 text-white shadow-sm">
+              Tất cả
+            </button>
+            <button data-filter="obligation" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-gold-100 dark:hover:bg-slate-700">
+              Lễ buộc
+            </button>
+            <button data-filter="solemnity" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-gold-100 dark:hover:bg-slate-700">
+              Lễ trọng
+            </button>
+            <button data-filter="fasting" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-gold-100 dark:hover:bg-slate-700">
+              Ăn chay & kiêng thịt
+            </button>
+
+            <span class="hidden sm:inline-block w-px h-4 bg-slate-200 dark:bg-slate-700 mx-1"></span>
+
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Màu áo lễ:</span>
+            <button data-color="Trắng" class="color-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-white dark:bg-slate-800 border border-gold-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-gold-400">
+              <span class="w-2.5 h-2.5 rounded-full bg-white border border-gold-400"></span> Trắng
+            </button>
+            <button data-color="Đỏ" class="color-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-red-400">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-700"></span> Đỏ
+            </button>
+            <button data-color="Tím" class="color-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-purple-400">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-700"></span> Tím
+            </button>
+          </div>
+        </div>
+
+        <!-- Event List Container -->
+        <div id="events-list-container" class="space-y-6 pt-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- TAB 2: LỊCH THÁNG -->
+      <div id="view-calendar" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="cal-prev-month" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <i class="ph-bold ph-caret-left"></i>
+            </button>
+            <h2 id="cal-month-title" class="font-serif font-bold text-lg text-slate-900 dark:text-white min-w-[160px] text-center">
+              Tháng 1 / 2027
+            </h2>
+            <button id="cal-next-month" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <i class="ph-bold ph-caret-right"></i>
+            </button>
+          </div>
+
+          <!-- Month Quick Pills -->
+          <div id="cal-month-pills" class="flex items-center gap-1 overflow-x-auto pb-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Calendar Grid -->
+          <div class="lg:col-span-2 bg-slate-50/60 dark:bg-slate-950/40 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3 sm:p-4">
+            <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+              <div class="text-red-600 dark:text-red-400 py-1">CN</div>
+              <div class="py-1">T2</div>
+              <div class="py-1">T3</div>
+              <div class="py-1">T4</div>
+              <div class="py-1">T5</div>
+              <div class="py-1">T6</div>
+              <div class="py-1">T7</div>
+            </div>
+            <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Legend -->
+            <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-slate-600 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white border border-gold-400"></span> Áo Trắng</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-700"></span> Áo Đỏ</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-700"></span> Áo Tím</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full swatch-purple-white border border-purple-300"></span> Tím/Trắng</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span> Bổn Mạng cá nhân</span>
+            </div>
+          </div>
+
+          <!-- Selected Day Detail Panel -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-gold-200/70 dark:border-slate-800 p-4 flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-gold-600 dark:text-gold-400">Chi tiết ngày chọn</p>
+                <h3 id="cal-selected-date-label" class="font-serif font-bold text-base text-slate-900 dark:text-white mt-0.5">
+                  Chọn một ngày trên lịch
+                </h3>
+                <p id="cal-selected-lunar-label" class="text-xs font-medium text-gold-700 dark:text-gold-400 mt-0.5"></p>
+              </div>
+              <i class="ph-duotone ph-calendar-star text-2xl text-gold-500"></i>
+            </div>
+            <div id="cal-selected-events" class="space-y-3 flex-1">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LỜI CHÚA HẰNG NGÀY -->
+      <div id="view-word" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gold-50/70 dark:bg-slate-800/60 p-4 rounded-2xl border border-gold-200/70 dark:border-slate-700">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-gold-700 dark:text-gold-400">Phụng Vụ Lời Chúa</p>
+            <h2 class="font-serif font-bold text-lg text-slate-900 dark:text-white">Đọc Lời Chúa theo ngày lễ</h2>
+          </div>
+          <select
+            id="word-event-select"
+            class="px-3.5 py-2.5 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 border border-gold-300/80 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-gold-400 max-w-full sm:max-w-xs"
+          >
+            <!-- Rendered by JS -->
+          </select>
+        </div>
+
+        <div id="word-content-container" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Patron Saints Highlight Section -->
+    <section id="patron-summary-section" class="bg-white dark:bg-slate-900 rounded-2xl border border-gold-200/70 dark:border-slate-800 shadow-sm p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gold-100 dark:bg-gold-900/40 text-gold-700 dark:text-gold-300 flex items-center justify-center">
+            <i class="ph-bold ph-heart"></i>
+          </div>
+          <div>
+            <h2 class="font-serif font-bold text-base text-slate-900 dark:text-white">Ngày Bổn Mạng Cá Nhân</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lưu trữ cục bộ trên trình duyệt của bạn (localStorage)</p>
+          </div>
+        </div>
+        <button id="btn-open-patron-inline" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gold-500 hover:bg-gold-600 text-white transition">
+          + Thêm / Quản lý
+        </button>
+      </div>
+      <div id="patron-inline-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gold-200/50 dark:border-slate-800 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>Lịch Phụng Vụ Công Giáo Việt Nam (2027 – 2031) • Dữ liệu tính theo quy định phụng vụ tại Việt Nam.</p>
+    <p class="mt-1">Chúa Lên Trời & Mình Máu Thánh Chúa được mừng kính vào Chúa nhật. Giữ chay & kiêng thịt: Thứ Tư Lễ Tro và Thứ Sáu Tuần Thánh.</p>
+  </footer>
+
+  <!-- MODAL: Chi tiết ngày lễ -->
+  <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-gold-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-in">
+      <div id="modal-color-bar" class="h-2.5 w-full bg-gold-400"></div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p id="modal-date-str" class="text-xs font-semibold uppercase tracking-wide text-gold-700 dark:text-gold-400"></p>
+            <p id="modal-lunar-str" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            <h3 id="modal-title" class="font-serif font-bold text-xl text-slate-900 dark:text-white mt-1 leading-snug"></h3>
+          </div>
+          <button id="modal-close-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="ph-bold ph-x text-lg"></i>
+          </button>
+        </div>
+
+        <div id="modal-badges" class="flex flex-wrap gap-2"></div>
+
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 p-4 space-y-2.5 text-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 dark:text-slate-400">Bậc lễ</span>
+            <span id="modal-rank" class="font-semibold text-slate-900 dark:text-white"></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 dark:text-slate-400">Màu áo lễ</span>
+            <span id="modal-vestment" class="font-semibold inline-flex items-center gap-1.5"></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 dark:text-slate-400">Loại ngày lễ</span>
+            <span id="modal-type" class="font-semibold text-slate-900 dark:text-white"></span>
+          </div>
+        </div>
+
+        <div id="modal-notes" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-1.5"></div>
+
+        <div id="modal-word-preview" class="rounded-xl bg-gold-50/70 dark:bg-slate-800/70 border border-gold-200/80 dark:border-slate-700 p-3.5 text-xs space-y-1.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2">
+          <button id="modal-open-word-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold-100 text-gold-900 hover:bg-gold-200 dark:bg-gold-900/40 dark:text-gold-200 transition">
+            <i class="ph-bold ph-book-open-text"></i> Xem Lời Chúa
+          </button>
+          <button id="modal-close-footer" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-gold-500 text-white dark:text-slate-950 hover:opacity-90 transition">
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Quản lý Ngày Bổn Mạng cá nhân -->
+  <div id="patron-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-gold-200 dark:border-slate-700 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="ph-bold ph-heart text-gold-600 dark:text-gold-400 text-xl"></i>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white">Quản lý Ngày Bổn Mạng</h3>
+        </div>
+        <button id="patron-modal-close" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <form id="patron-form" class="space-y-3 bg-gold-50/60 dark:bg-slate-800/60 p-4 rounded-xl border border-gold-200/70 dark:border-slate-700">
+          <input type="hidden" id="patron-edit-id" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tên người / Ghi chú *</label>
+              <input type="text" id="patron-person" required placeholder="VD: Bổn mạng của tôi, Mẹ..." class="w-full px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tên Thánh Bổn Mạng *</label>
+              <input type="text" id="patron-saint" required placeholder="VD: Thánh Giuse, Maria..." class="w-full px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Ngày (1–31) *</label>
+              <input type="number" id="patron-day" min="1" max="31" required placeholder="19" class="w-full px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tháng (1–12) *</label>
+              <input type="number" id="patron-month" min="1" max="12" required placeholder="3" class="w-full px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button type="button" id="patron-cancel-edit" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700">
+              Hủy sửa
+            </button>
+            <button type="submit" id="patron-submit-btn" class="px-4 py-2 rounded-lg text-xs font-semibold bg-gold-600 hover:bg-gold-700 text-white transition">
+              Lưu Bổn Mạng
+            </button>
+          </div>
+        </form>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Danh sách đã lưu</h4>
+          <div id="patron-modal-list" class="space-y-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Hướng dẫn cài đặt PWA (khi browser không bật prompt tự động) -->
+  <div id="pwa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-gold-200 dark:border-slate-700 shadow-2xl p-6 space-y-4">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gold-500 text-white flex items-center justify-center">
+            <i class="ph-bold ph-device-mobile text-xl"></i>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white">Cài đặt Ứng dụng (PWA)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Không cần App Store / TestFlight</p>
+          </div>
+        </div>
+        <button id="pwa-modal-close" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+      <div class="text-sm text-slate-600 dark:text-slate-300 space-y-3">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800">
+          <p class="font-semibold text-slate-900 dark:text-white mb-1"><i class="ph-bold ph-apple-logo mr-1"></i> Trên iPhone / iPad (Safari)</p>
+          <p class="text-xs">Nhấn nút <b>Chia sẻ (Share)</b> ở thanh dưới cùng → chọn <b>"Thêm vào MH chính" (Add to Home Screen)</b>.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800">
+          <p class="font-semibold text-slate-900 dark:text-white mb-1"><i class="ph-bold ph-desktop mr-1"></i> Trên Máy tính (Chrome / Edge)</p>
+          <p class="text-xs">Khi chạy qua <code>https://</code> hoặc <code>localhost</code>, nhấn biểu tượng cài đặt trên thanh địa chỉ trình duyệt để cài thành ứng dụng độc lập.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-gold-50/70 dark:bg-gold-900/20 border border-gold-200/70 dark:border-gold-800/40">
+          <p class="text-xs text-gold-900 dark:text-gold-200"><i class="ph-bold ph-check-circle mr-1"></i> File này đã nhúng sẵn dữ liệu 5 năm (2027–2031) và Web App Manifest để chạy mượt cả khi không có mạng.</p>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button id="pwa-modal-ok" class="px-4 py-2 rounded-xl text-sm font-semibold bg-gold-600 hover:bg-gold-700 text-white transition">
+          Đã hiểu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-gold-500 text-white dark:text-slate-950 text-xs sm:text-sm font-semibold shadow-lg">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU LỊCH PHỤNG VỤ CÔNG GIÁO VIỆT NAM (2027 - 2031)
+    // =========================================================================
+    const LITURGICAL_DATA = {
+      "title": "Dữ liệu Lịch Phụng Vụ Công Giáo Việt Nam (2027 - 2031)",
+      "generated_at": "2026-12-29",
+      "years": [
+        {
+          "year": 2027,
+          "sunday_cycle": "B",
+          "weekday_cycle": "Năm I (Lẻ)",
+          "key_dates": {
+            "ash_wednesday": "2027-02-10",
+            "easter_sunday": "2027-03-28",
+            "pentecost": "2027-05-16",
+            "advent_1": "2027-11-28"
+          },
+          "events": [
+            { "date": "2027-01-01", "name": "Đức Maria, Mẹ Thiên Chúa", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2027-01-03", "name": "Lễ Chúa Hiển Linh (Ba Vua)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động (Chúa nhật)" },
+            { "date": "2027-01-10", "name": "Lễ Chúa Giêsu Chịu Phép Rửa", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2027-02-02", "name": "Lễ Dâng Chúa Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-02-10", "name": "Thứ Tư Lễ Tro (Bắt đầu Mùa Chay)", "rank": "Ngày thường đặc biệt", "color": "Tím", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
+            { "date": "2027-03-19", "name": "Thánh Giuse, Bạn Trăm Năm Đức Maria", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-03-21", "name": "Chúa Nhật Lễ Lá (Bắt đầu Tuần Thánh)", "rank": "Chúa Nhật", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
+            { "date": "2027-03-25", "name": "Lễ Truyền Tin", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-03-25", "name": "Thứ Năm Tuần Thánh (Tiệc Ly)", "rank": "Tam Nhật Vượt Qua", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2027-03-26", "name": "Thứ Sáu Tuần Thánh (Tưởng niệm Cuộc Thương Khó)", "rank": "Tam Nhật Vượt Qua", "color": "Đỏ", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
+            { "date": "2027-03-27", "name": "Thứ Bảy Tuần Thánh (Vọng Phục Sinh)", "rank": "Tam Nhật Vượt Qua", "color": "Tím/Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2027-03-28", "name": "Chúa Nhật Phục Sinh", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2027-04-04", "name": "Chúa Nhật II Phục Sinh (Kính Lòng Chúa Thương Xót)", "rank": "Chúa Nhật", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2027-05-09", "name": "Lễ Chúa Lên Trời (Mừng kính tại VN)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2027-05-16", "name": "Lễ Chúa Thánh Thần Hiện Xuống", "rank": "Lễ Trọng", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
+            { "date": "2027-05-23", "name": "Lễ Chúa Ba Ngôi", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2027-05-30", "name": "Lễ Mình và Máu Thánh Chúa (Mừng kính tại VN)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2027-06-04", "name": "Lễ Thánh Tâm Chúa Giêsu", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2027-06-24", "name": "Sinh Nhật Thánh Gioan Tẩy Giả", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-06-29", "name": "Thánh Phêrô và Thánh Phaolô Tông Đồ", "rank": "Lễ Trọng", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-08-06", "name": "Lễ Chúa Hiển Dung", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-08-15", "name": "Lễ Đức Maria Hồn Xác Lên Trời", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2027-09-08", "name": "Sinh Nhật Đức Maria", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-09-14", "name": "Lễ Suy Tôn Thánh Giá", "rank": "Lễ Kính", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-11-01", "name": "Lễ Các Thánh Nam Nữ", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2027-11-02", "name": "Lễ Cầu Cho Các Tín Hữu Đã Qua Đời", "rank": "Lễ Nhớ đặc biệt", "color": "Tím", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-11-21", "name": "Lễ Chúa Giêsu Kitô Vua Vũ Trụ", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2027-11-24", "name": "Các Thánh Tử Đạo Việt Nam", "rank": "Lễ Trọng (tại VN)", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-11-28", "name": "Chúa Nhật I Mùa Vọng (Bắt đầu Năm Phụng Vụ mới)", "rank": "Chúa Nhật", "color": "Tím", "is_obligation": true, "type": "Di động" },
+            { "date": "2027-12-08", "name": "Lễ Đức Maria Vô Nhiễm Nguyên Tội", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2027-12-25", "name": "Lễ Giáng Sinh", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2027-12-26", "name": "Lễ Thánh Gia Thất", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" }
+          ]
+        },
+        {
+          "year": 2028,
+          "sunday_cycle": "C",
+          "weekday_cycle": "Năm II (Chẵn)",
+          "key_dates": {
+            "ash_wednesday": "2028-03-01",
+            "easter_sunday": "2028-04-16",
+            "pentecost": "2028-06-04",
+            "advent_1": "2028-12-03"
+          },
+          "events": [
+            { "date": "2028-01-01", "name": "Đức Maria, Mẹ Thiên Chúa", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2028-01-02", "name": "Lễ Chúa Hiển Linh (Ba Vua)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động (Chúa nhật)" },
+            { "date": "2028-01-09", "name": "Lễ Chúa Giêsu Chịu Phép Rửa", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2028-02-02", "name": "Lễ Dâng Chúa Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-03-01", "name": "Thứ Tư Lễ Tro (Bắt đầu Mùa Chay)", "rank": "Ngày thường đặc biệt", "color": "Tím", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
+            { "date": "2028-03-19", "name": "Thánh Giuse, Bạn Trăm Năm Đức Maria", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-03-25", "name": "Lễ Truyền Tin", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-04-09", "name": "Chúa Nhật Lễ Lá (Bắt đầu Tuần Thánh)", "rank": "Chúa Nhật", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
+            { "date": "2028-04-13", "name": "Thứ Năm Tuần Thánh (Tiệc Ly)", "rank": "Tam Nhật Vượt Qua", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2028-04-14", "name": "Thứ Sáu Tuần Thánh (Tưởng niệm Cuộc Thương Khó)", "rank": "Tam Nhật Vượt Qua", "color": "Đỏ", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
+            { "date": "2028-04-15", "name": "Thứ Bảy Tuần Thánh (Vọng Phục Sinh)", "rank": "Tam Nhật Vượt Qua", "color": "Tím/Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2028-04-16", "name": "Chúa Nhật Phục Sinh", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2028-04-23", "name": "Chúa Nhật II Phục Sinh (Kính Lòng Chúa Thương Xót)", "rank": "Chúa Nhật", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2028-05-28", "name": "Lễ Chúa Lên Trời (Mừng kính tại VN)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2028-06-04", "name": "Lễ Chúa Thánh Thần Hiện Xuống", "rank": "Lễ Trọng", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
+            { "date": "2028-06-11", "name": "Lễ Chúa Ba Ngôi", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2028-06-18", "name": "Lễ Mình và Máu Thánh Chúa (Mừng kính tại VN)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2028-06-23", "name": "Lễ Thánh Tâm Chúa Giêsu", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2028-06-24", "name": "Sinh Nhật Thánh Gioan Tẩy Giả", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-06-29", "name": "Thánh Phêrô và Thánh Phaolô Tông Đồ", "rank": "Lễ Trọng", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-08-06", "name": "Lễ Chúa Hiển Dung", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-08-15", "name": "Lễ Đức Maria Hồn Xác Lên Trời", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2028-09-08", "name": "Sinh Nhật Đức Maria", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-09-14", "name": "Lễ Suy Tôn Thánh Giá", "rank": "Lễ Kính", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-11-01", "name": "Lễ Các Thánh Nam Nữ", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2028-11-02", "name": "Lễ Cầu Cho Các Tín Hữu Đã Qua Đời", "rank": "Lễ Nhớ đặc biệt", "color": "Tím", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-11-24", "name": "Các Thánh Tử Đạo Việt Nam", "rank": "Lễ Trọng (tại VN)", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-11-26", "name": "Lễ Chúa Giêsu Kitô Vua Vũ Trụ", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2028-12-03", "name": "Chúa Nhật I Mùa Vọng (Bắt đầu Năm Phụng Vụ mới)", "rank": "Chúa Nhật", "color": "Tím", "is_obligation": true, "type": "Di động" },
+            { "date": "2028-12-08", "name": "Lễ Đức Maria Vô Nhiễm Nguyên Tội", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2028-12-25", "name": "Lễ Giáng Sinh", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2028-12-31", "name": "Lễ Thánh Gia Thất", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" }
+          ]
+        },
+        {
+          "year": 2029,
+          "sunday_cycle": "A",
+          "weekday_cycle": "Năm I (Lẻ)",
+          "key_dates": {
+            "ash_wednesday": "2029-02-14",
+            "easter_sunday": "2029-04-01",
+            "pentecost": "2029-05-20",
+            "advent_1": "2029-12-02"
+          },
+          "events": [
+            { "date": "2029-01-01", "name": "Đức Maria, Mẹ Thiên Chúa", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2029-01-07", "name": "Lễ Chúa Hiển Linh (Ba Vua)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động (Chúa nhật)" },
+            { "date": "2029-01-08", "name": "Lễ Chúa Giêsu Chịu Phép Rửa", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2029-02-02", "name": "Lễ Dâng Chúa Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-02-14", "name": "Thứ Tư Lễ Tro (Bắt đầu Mùa Chay)", "rank": "Ngày thường đặc biệt", "color": "Tím", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
+            { "date": "2029-03-19", "name": "Thánh Giuse, Bạn Trăm Năm Đức Maria", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-03-25", "name": "Lễ Truyền Tin", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-03-25", "name": "Chúa Nhật Lễ Lá (Bắt đầu Tuần Thánh)", "rank": "Chúa Nhật", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
+            { "date": "2029-03-29", "name": "Thứ Năm Tuần Thánh (Tiệc Ly)", "rank": "Tam Nhật Vượt Qua", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2029-03-30", "name": "Thứ Sáu Tuần Thánh (Tưởng niệm Cuộc Thương Khó)", "rank": "Tam Nhật Vượt Qua", "color": "Đỏ", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
+            { "date": "2029-03-31", "name": "Thứ Bảy Tuần Thánh (Vọng Phục Sinh)", "rank": "Tam Nhật Vượt Qua", "color": "Tím/Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2029-04-01", "name": "Chúa Nhật Phục Sinh", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2029-04-08", "name": "Chúa Nhật II Phục Sinh (Kính Lòng Chúa Thương Xót)", "rank": "Chúa Nhật", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2029-05-13", "name": "Lễ Chúa Lên Trời (Mừng kính tại VN)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2029-05-20", "name": "Lễ Chúa Thánh Thần Hiện Xuống", "rank": "Lễ Trọng", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
+            { "date": "2029-05-27", "name": "Lễ Chúa Ba Ngôi", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2029-06-03", "name": "Lễ Mình và Máu Thánh Chúa (Mừng kính tại VN)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2029-06-08", "name": "Lễ Thánh Tâm Chúa Giêsu", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2029-06-24", "name": "Sinh Nhật Thánh Gioan Tẩy Giả", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-06-29", "name": "Thánh Phêrô và Thánh Phaolô Tông Đồ", "rank": "Lễ Trọng", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-08-06", "name": "Lễ Chúa Hiển Dung", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-08-15", "name": "Lễ Đức Maria Hồn Xác Lên Trời", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2029-09-08", "name": "Sinh Nhật Đức Maria", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-09-14", "name": "Lễ Suy Tôn Thánh Giá", "rank": "Lễ Kính", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-11-01", "name": "Lễ Các Thánh Nam Nữ", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2029-11-02", "name": "Lễ Cầu Cho Các Tín Hữu Đã Qua Đời", "rank": "Lễ Nhớ đặc biệt", "color": "Tím", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-11-24", "name": "Các Thánh Tử Đạo Việt Nam", "rank": "Lễ Trọng (tại VN)", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-11-25", "name": "Lễ Chúa Giêsu Kitô Vua Vũ Trụ", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2029-12-02", "name": "Chúa Nhật I Mùa Vọng (Bắt đầu Năm Phụng Vụ mới)", "rank": "Chúa Nhật", "color": "Tím", "is_obligation": true, "type": "Di động" },
+            { "date": "2029-12-08", "name": "Lễ Đức Maria Vô Nhiễm Nguyên Tội", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2029-12-25", "name": "Lễ Giáng Sinh", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2029-12-30", "name": "Lễ Thánh Gia Thất", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" }
+          ]
+        },
+        {
+          "year": 2030,
+          "sunday_cycle": "B",
+          "weekday_cycle": "Năm II (Chẵn)",
+          "key_dates": {
+            "ash_wednesday": "2030-03-06",
+            "easter_sunday": "2030-04-21",
+            "pentecost": "2030-06-09",
+            "advent_1": "2030-12-01"
+          },
+          "events": [
+            { "date": "2030-01-01", "name": "Đức Maria, Mẹ Thiên Chúa", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2030-01-06", "name": "Lễ Chúa Hiển Linh (Ba Vua)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động (Chúa nhật)" },
+            { "date": "2030-01-13", "name": "Lễ Chúa Giêsu Chịu Phép Rửa", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2030-02-02", "name": "Lễ Dâng Chúa Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-03-06", "name": "Thứ Tư Lễ Tro (Bắt đầu Mùa Chay)", "rank": "Ngày thường đặc biệt", "color": "Tím", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
+            { "date": "2030-03-19", "name": "Thánh Giuse, Bạn Trăm Năm Đức Maria", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-03-25", "name": "Lễ Truyền Tin", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-04-14", "name": "Chúa Nhật Lễ Lá (Bắt đầu Tuần Thánh)", "rank": "Chúa Nhật", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
+            { "date": "2030-04-18", "name": "Thứ Năm Tuần Thánh (Tiệc Ly)", "rank": "Tam Nhật Vượt Qua", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2030-04-19", "name": "Thứ Sáu Tuần Thánh (Tưởng niệm Cuộc Thương Khó)", "rank": "Tam Nhật Vượt Qua", "color": "Đỏ", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
+            { "date": "2030-04-20", "name": "Thứ Bảy Tuần Thánh (Vọng Phục Sinh)", "rank": "Tam Nhật Vượt Qua", "color": "Tím/Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2030-04-21", "name": "Chúa Nhật Phục Sinh", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2030-04-28", "name": "Chúa Nhật II Phục Sinh (Kính Lòng Chúa Thương Xót)", "rank": "Chúa Nhật", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2030-06-02", "name": "Lễ Chúa Lên Trời (Mừng kính tại VN)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2030-06-09", "name": "Lễ Chúa Thánh Thần Hiện Xuống", "rank": "Lễ Trọng", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
+            { "date": "2030-06-16", "name": "Lễ Chúa Ba Ngôi", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2030-06-23", "name": "Lễ Mình và Máu Thánh Chúa (Mừng kính tại VN)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2030-06-24", "name": "Sinh Nhật Thánh Gioan Tẩy Giả", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-06-28", "name": "Lễ Thánh Tâm Chúa Giêsu", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2030-06-29", "name": "Thánh Phêrô và Thánh Phaolô Tông Đồ", "rank": "Lễ Trọng", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-08-06", "name": "Lễ Chúa Hiển Dung", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-08-15", "name": "Lễ Đức Maria Hồn Xác Lên Trời", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2030-09-08", "name": "Sinh Nhật Đức Maria", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-09-14", "name": "Lễ Suy Tôn Thánh Giá", "rank": "Lễ Kính", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-11-01", "name": "Lễ Các Thánh Nam Nữ", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2030-11-02", "name": "Lễ Cầu Cho Các Tín Hữu Đã Qua Đời", "rank": "Lễ Nhớ đặc biệt", "color": "Tím", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-11-24", "name": "Lễ Chúa Giêsu Kitô Vua Vũ Trụ", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2030-11-24", "name": "Các Thánh Tử Đạo Việt Nam", "rank": "Lễ Trọng (tại VN)", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-12-01", "name": "Chúa Nhật I Mùa Vọng (Bắt đầu Năm Phụng Vụ mới)", "rank": "Chúa Nhật", "color": "Tím", "is_obligation": true, "type": "Di động" },
+            { "date": "2030-12-08", "name": "Lễ Đức Maria Vô Nhiễm Nguyên Tội", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2030-12-25", "name": "Lễ Giáng Sinh", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2030-12-29", "name": "Lễ Thánh Gia Thất", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" }
+          ]
+        },
+        {
+          "year": 2031,
+          "sunday_cycle": "C",
+          "weekday_cycle": "Năm I (Lẻ)",
+          "key_dates": {
+            "ash_wednesday": "2031-02-26",
+            "easter_sunday": "2031-04-13",
+            "pentecost": "2031-06-01",
+            "advent_1": "2031-11-30"
+          },
+          "events": [
+            { "date": "2031-01-01", "name": "Đức Maria, Mẹ Thiên Chúa", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2031-01-05", "name": "Lễ Chúa Hiển Linh (Ba Vua)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động (Chúa nhật)" },
+            { "date": "2031-01-12", "name": "Lễ Chúa Giêsu Chịu Phép Rửa", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2031-02-02", "name": "Lễ Dâng Chúa Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-02-26", "name": "Thứ Tư Lễ Tro (Bắt đầu Mùa Chay)", "rank": "Ngày thường đặc biệt", "color": "Tím", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
+            { "date": "2031-03-19", "name": "Thánh Giuse, Bạn Trăm Năm Đức Maria", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-03-25", "name": "Lễ Truyền Tin", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-04-06", "name": "Chúa Nhật Lễ Lá (Bắt đầu Tuần Thánh)", "rank": "Chúa Nhật", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
+            { "date": "2031-04-10", "name": "Thứ Năm Tuần Thánh (Tiệc Ly)", "rank": "Tam Nhật Vượt Qua", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2031-04-11", "name": "Thứ Sáu Tuần Thánh (Tưởng niệm Cuộc Thương Khó)", "rank": "Tam Nhật Vượt Qua", "color": "Đỏ", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
+            { "date": "2031-04-12", "name": "Thứ Bảy Tuần Thánh (Vọng Phục Sinh)", "rank": "Tam Nhật Vượt Qua", "color": "Tím/Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2031-04-13", "name": "Chúa Nhật Phục Sinh", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2031-04-20", "name": "Chúa Nhật II Phục Sinh (Kính Lòng Chúa Thương Xót)", "rank": "Chúa Nhật", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2031-05-25", "name": "Lễ Chúa Lên Trời (Mừng kính tại VN)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2031-06-01", "name": "Lễ Chúa Thánh Thần Hiện Xuống", "rank": "Lễ Trọng", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
+            { "date": "2031-06-08", "name": "Lễ Chúa Ba Ngôi", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2031-06-15", "name": "Lễ Mình và Máu Thánh Chúa (Mừng kính tại VN)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2031-06-20", "name": "Lễ Thánh Tâm Chúa Giêsu", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Di động" },
+            { "date": "2031-06-24", "name": "Sinh Nhật Thánh Gioan Tẩy Giả", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-06-29", "name": "Thánh Phêrô và Thánh Phaolô Tông Đồ", "rank": "Lễ Trọng", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-08-06", "name": "Lễ Chúa Hiển Dung", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-08-15", "name": "Lễ Đức Maria Hồn Xác Lên Trời", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2031-09-08", "name": "Sinh Nhật Đức Maria", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-09-14", "name": "Lễ Suy Tôn Thánh Giá", "rank": "Lễ Kính", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-11-01", "name": "Lễ Các Thánh Nam Nữ", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2031-11-02", "name": "Lễ Cầu Cho Các Tín Hữu Đã Qua Đời", "rank": "Lễ Nhớ đặc biệt", "color": "Tím", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-11-23", "name": "Lễ Chúa Giêsu Kitô Vua Vũ Trụ", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động" },
+            { "date": "2031-11-24", "name": "Các Thánh Tử Đạo Việt Nam", "rank": "Lễ Trọng (tại VN)", "color": "Đỏ", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-11-30", "name": "Chúa Nhật I Mùa Vọng (Bắt đầu Năm Phụng Vụ mới)", "rank": "Chúa Nhật", "color": "Tím", "is_obligation": true, "type": "Di động" },
+            { "date": "2031-12-08", "name": "Lễ Đức Maria Vô Nhiễm Nguyên Tội", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2031-12-25", "name": "Lễ Giáng Sinh", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
+            { "date": "2031-12-28", "name": "Lễ Thánh Gia Thất", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 1.5. THUẬT TOÁN CHUYỂN ĐỔI DƯƠNG LỊCH -> ÂM LỊCH VIỆT NAM (Hồ Ngọc Đức, UTC+7)
+    // =========================================================================
+    function jdFromDate(dd, mm, yy) {
+      const a = Math.floor((14 - mm) / 12);
+      const y = yy + 4800 - a;
+      const m = mm + 12 * a - 3;
+      let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+      if (jd < 2299161) {
+        jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+      }
+      return jd;
+    }
+
+    function getNewMoonDay(k, timeZone) {
+      const T = k / 1236.85;
+      const T2 = T * T;
+      const T3 = T2 * T;
+      const dr = Math.PI / 180;
+      let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+      Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+      const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+      const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+      const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+      let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+      C1 -= 0.4068 * Math.sin(Mpr * dr) - 0.0161 * Math.sin(dr * 2 * Mpr);
+      C1 -= 0.0004 * Math.sin(dr * 3 * Mpr);
+      C1 += 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+      C1 -= 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+      C1 -= 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+      C1 += 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+      let deltat;
+      if (T < -11) {
+        deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3;
+      } else {
+        deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
+      }
+      const JdNew = Jd1 + C1 - deltat;
+      return Math.floor(JdNew + 0.5 + timeZone / 24);
+    }
+
+    function getSunLongitude(jdn, timeZone) {
+      const T = (jdn - 2451545.5 - timeZone / 24) / 36525;
+      const T2 = T * T;
+      const dr = Math.PI / 180;
+      const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+      const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+      let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+      DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+      let L = L0 + DL;
+      L = L * dr;
+      L = L - Math.PI * 2 * Math.floor(L / (Math.PI * 2));
+      return Math.floor(L / Math.PI * 6);
+    }
+
+    function getLunarMonth11(yy, timeZone) {
+      const off = jdFromDate(31, 12, yy) - 2415021;
+      const k = Math.floor(off / 29.530588853);
+      let nm = getNewMoonDay(k, timeZone);
+      const sunLong = getSunLongitude(nm, timeZone);
+      if (sunLong >= 9) nm = getNewMoonDay(k - 1, timeZone);
+      return nm;
+    }
+
+    function getLeapMonthOffset(a11, timeZone) {
+      const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+      let last = 0;
+      let i = 1;
+      let arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+      do {
+        last = arc;
+        i++;
+        arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+      } while (arc !== last && i < 14);
+      return i - 1;
+    }
+
+    function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+      const dayNumber = jdFromDate(dd, mm, yy);
+      const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+      let monthStart = getNewMoonDay(k + 1, timeZone);
+      if (monthStart > dayNumber) monthStart = getNewMoonDay(k, timeZone);
+      let a11 = getLunarMonth11(yy, timeZone);
+      let b11 = a11;
+      let lunarYear;
+      if (a11 >= monthStart) {
+        lunarYear = yy;
+        a11 = getLunarMonth11(yy - 1, timeZone);
+      } else {
+        lunarYear = yy + 1;
+        b11 = getLunarMonth11(yy + 1, timeZone);
+      }
+      const lunarDay = dayNumber - monthStart + 1;
+      const diff = Math.floor((monthStart - a11) / 29);
+      let lunarLeap = 0;
+      let lunarMonth = diff + 11;
+      if (b11 - a11 > 365) {
+        const leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+        if (diff >= leapMonthDiff) {
+          lunarMonth = diff + 10;
+          if (diff === leapMonthDiff) lunarLeap = 1;
+        }
+      }
+      if (lunarMonth > 12) lunarMonth -= 12;
+      if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+      return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap };
+    }
+
+    function formatLunarStr(isoDate) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const lunar = convertSolar2Lunar(d, m, y, 7);
+      const leapTxt = lunar.leap ? ' nhuận' : '';
+      return `Âm lịch: Ngày ${lunar.day} tháng ${lunar.month}${leapTxt}, năm ${lunar.year}`;
+    }
+
+    // =========================================================================
+    // 1.6. DỮ LIỆU LỜI CHÚA HẰNG NGÀY / CÁC ĐẠI LỄ (MẪU PHỤNG VỤ CHUẨN)
+    // =========================================================================
+    const DAILY_READINGS = {
+      "Giáng Sinh": {
+        reading1: { ref: "Is 52, 7-10", text: "Đẹp thay trên đồi núi, bước chân người loan báo tin mừng, công bố bình an, loan báo tin vui, công bố ơn cứu độ..." },
+        psalm: { ref: "Tv 97, 1. 2-3ab. 3cd-4. 5-6", response: "Khắp cùng bờ cõi trái đất đã chiêm ngưỡng ơn cứu độ của Thiên Chúa chúng ta." },
+        reading2: { ref: "Dt 1, 1-6", text: "Thuở xưa, nhiều lần nhiều cách, Thiên Chúa đã phán dạy cha ông chúng ta qua các ngôn sứ; nhưng vào thời sau hết này, Thiên Chúa đã phán dạy chúng ta qua Thánh Tử." },
+        gospel: { ref: "Ga 1, 1-18", text: "Lúc khởi đầu đã có Ngôi Lời. Ngôi Lời vẫn hướng về Thiên Chúa, và Ngôi Lời là Thiên Chúa... Ngôi Lời đã trở nên người phàm và cư ngụ giữa chúng ta." },
+        reflection: "Mầu nhiệm Nhập Thể nhắc nhở rằng Thiên Chúa không ở xa, nhưng đã chọn bước vào chính cuộc sống thường ngày của mỗi chúng ta để ban ánh sáng và bình an."
+      },
+      "Phục Sinh": {
+        reading1: { ref: "Cv 10, 34a. 37-43", text: "Chúng tôi là chứng nhân về mọi việc Đức Giêsu đã làm... Họ đã treo Người lên cây gỗ mà giết đi. Ngày thứ ba, Thiên Chúa đã làm cho Người trỗi dậy." },
+        psalm: { ref: "Tv 117, 1-2. 16ab-17. 22-23", response: "Đây là ngày Chúa đã làm ra, nào ta hãy vui mừng hoan hỷ. Hallêluia." },
+        reading2: { ref: "Cl 3, 1-4", text: "Anh em đã được trỗi dậy cùng với Đức Kitô, nên hãy tìm kiếm những gì thuộc thượng giới, nơi Đức Kitô đang ngự bên hữu Thiên Chúa." },
+        gospel: { ref: "Ga 20, 1-9", text: "Sáng sớm ngày thứ nhất trong tuần, lúc trời còn tối, bà Maria Mácđala đi đến mộ, thì thấy tảng đá đã lăn khỏi mộ..." },
+        reflection: "Sự Phục Sinh của Đức Kitô mở ra niềm hy vọng bất diệt: bóng tối, đau khổ và sự chết không bao giờ có tiếng nói cuối cùng."
+      },
+      "Thánh Thần Hiện Xuống": {
+        reading1: { ref: "Cv 2, 1-11", text: "Khi đến ngày lễ Ngũ Tuần, mọi người đang tề tựu ở một nơi... bỗng có những hình lưỡi giống như lưỡi lửa tản ra đậu xuống từng người một. Ai nấy đều được tràn đầy ơn Thánh Thần." },
+        psalm: { ref: "Tv 103, 1ab và 24ac. 29bc-30. 31 và 34", response: "Lạy Chúa, xin sai Thánh Thần Chúa đến, và xin đổi mới mặt địa cầu." },
+        reading2: { ref: "1 Cr 12, 3b-7. 12-13", text: "Có nhiều đặc sủng khác nhau, nhưng chỉ có một Thánh Thần... Tất cả chúng ta đã chịu phép rửa trong cùng một Thánh Thần để trở nên một thân thể duy nhất." },
+        gospel: { ref: "Ga 20, 19-23", text: "Chiều ngày thứ nhất trong tuần... Đức Giêsu đến, đứng giữa các ông và nói: 'Bình an cho anh em!'... Người thổi hơi vào các ông và bảo: 'Anh em hãy nhận lấy Thánh Thần.'" },
+        reflection: "Chúa Thánh Thần là Đấng Bảo Trợ biến nỗi sợ hãi thành lòng can đảm, quy tụ những con người khác biệt thành một cộng đoàn hiệp nhất và yêu thương."
+      },
+      "Hiển Linh": {
+        reading1: { ref: "Is 60, 1-6", text: "Đứng lên, bừng sáng lên, vì ánh sáng của ngươi đến rồi. Vinh quang của Đức Chúa đang chiếu tỏa trên ngươi." },
+        psalm: { ref: "Tv 71, 1-2. 7-8. 10-11. 12-13", response: "Lạy Chúa, mọi dân tộc trên địa cầu đều thờ lạy Chúa." },
+        reading2: { ref: "Ep 3, 2-3a. 5-6", text: "Trong Đức Kitô Giêsu và nhờ Tin Mừng, các dân ngoại được cùng thừa kế gia nghiệp với người Do Thái." },
+        gospel: { ref: "Mt 2, 1-12", text: "Khi Đức Giêsu ra đời tại Bêlem... có mấy nhà chiêm tinh từ phương Đông đến Giêrusalem, họ nhìn thấy ngôi sao của Người ở phương Đông, nên chúng tôi đến bái lạy Người." },
+        reflection: "Ánh sao Bêlem mời gọi mỗi người biết kiên nhẫn lên đường tìm kiếm Chúa và dâng cho Người những món quà chân thành nhất từ cuộc sống của mình."
+      },
+      "Ba Ngôi": {
+        reading1: { ref: "Xh 34, 4b-6. 8-9", text: "Đức Chúa, Thiên Chúa nhân hậu và từ bi, hay nén giận, giàu nhân nghĩa và thành tín." },
+        psalm: { ref: "Đn 3, 52. 53. 54. 55. 56", response: "Chúa đáng muôn đời ca tụng và suy tôn." },
+        reading2: { ref: "2 Cr 13, 11-13", text: "Cầu chúc toàn thể anh em được đầy tràn ân sủng của Chúa Giêsu Kitô, tình thương của Thiên Chúa, và ơn thông hiệp của Chúa Thánh Thần." },
+        gospel: { ref: "Ga 3, 16-18", text: "Thiên Chúa yêu thế gian đến nỗi đã ban Con Một, để ai tin vào Con của Người thì khỏi phải chết, nhưng được sống muôn đời." },
+        reflection: "Thiên Chúa Ba Ngôi là mầu nhiệm của tình yêu hiệp thông; chúng ta được mời gọi phản chiếu tình yêu ấy trong gia đình và cộng đoàn."
+      },
+      "Mình và Máu Thánh Chúa": {
+        reading1: { ref: "Đnl 8, 2-3. 14b-16a", text: "Người đã cho anh em ăn manna... để dạy anh em biết rằng người ta sống không chỉ nhờ cơm bánh, nhưng còn nhờ mọi lời miệng Đức Chúa phán ra." },
+        psalm: { ref: "Tv 147, 12-13. 14-15. 19-20", response: "Giêrusalem hỡi, nào tôn vinh Chúa!" },
+        reading2: { ref: "1 Cr 10, 16-17", text: "Chén chúc tụng mà chúng ta chúc tụng, chẳng phải là dự phần vào Máu Đức Kitô sao? Bánh mà chúng ta bẻ ra, chẳng phải là dự phần vào Thân Thể Đức Kitô sao?" },
+        gospel: { ref: "Ga 6, 51-58", text: "Tôi là bánh hằng sống từ trời xuống. Ai ăn bánh này, sẽ được sống muôn đời." },
+        reflection: "Bí tích Thánh Thể là lương thực thiêng liêng nuôi dưỡng linh hồn chúng ta trên hành trình lữ hành đức tin."
+      },
+      "Tử Đạo Việt Nam": {
+        reading1: { ref: "2 Mcb 7, 1. 20-23", text: "Các anh em kiên vững đón nhận cái chết vì trung thành với lề luật của Thiên Chúa, tin rằng Đấng Tạo Hóa sẽ trả lại cho mình hơi thở và sự sống." },
+        psalm: { ref: "Tv 125, 1-2ab. 2cd-3. 4-5. 6", response: "Ai nghẹn ngào ra đi gieo giống, mùa gặt mai sau khấp khởi mừng." },
+        reading2: { ref: "Rm 8, 31b-39", text: "Có Thiên Chúa bênh đỡ chúng ta, ai còn chống lại được chúng ta? ... Không gì có thể tách chúng ta ra khỏi tình yêu của Thiên Chúa." },
+        gospel: { ref: "Lc 9, 23-26", text: "Ai muốn theo tôi, phải từ bỏ chính mình, vác thập giá mình hằng ngày mà theo." },
+        reflection: "Chứng tá anh dũng của các Thánh Tử Đạo Việt Nam nhắc nhở chúng ta sống đức tin trung thành giữa những thử thách của đời thường."
+      },
+      "Lễ Tro": {
+        reading1: { ref: "Ge 2, 12-18", text: "Các ngươi hãy hết lòng trở về với Ta, hãy ăn chay, khóc lóc và thống thiết kêu than. Đừng xé áo, nhưng hãy xé lòng." },
+        psalm: { ref: "Tv 50, 3-4. 5-6a. 12-13. 14 và 17", response: "Lạy Chúa, xin thương xót chúng con vì chúng con đã phạm tội." },
+        reading2: { ref: "2 Cr 5, 20 – 6, 2", text: "Chúng tôi nhân danh Đức Kitô mà nài xin anh em hãy làm hòa với Thiên Chúa." },
+        gospel: { ref: "Mt 6, 1-6. 16-18", text: "Khi bố thí, cầu nguyện hay ăn chay, anh em đừng làm bộ như những kẻ đạo đức giả... Cha của anh, Đấng thấu suốt những gì kín đáo, sẽ trả công cho anh." },
+        reflection: "Mùa Chay là thời gian thuận tiện để trở về với Chúa qua ba thực hành truyền thống: Cầu nguyện, Ăn chay và Bác ái."
+      }
+    };
+
+    function getReadingForEvent(ev) {
+      const name = (ev && ev.name) ? ev.name : '';
+      for (const key of Object.keys(DAILY_READINGS)) {
+        if (name.toLowerCase().includes(key.toLowerCase())) {
+          return DAILY_READINGS[key];
+        }
+      }
+      // Fallback chuẩn cho các ngày lễ khác
+      return {
+        reading1: { ref: "Is 41, 10", text: "Đừng sợ, vì Ta ở với ngươi; đừng nhìn quanh kinh hãi, vì Ta là Thiên Chúa của ngươi. Ta củng cố ngươi và phù trợ ngươi." },
+        psalm: { ref: "Tv 22, 1-3a. 3b-4. 5. 6", response: "Chúa là mục tử chăn dắt tôi, tôi chẳng thiếu thốn gì." },
+        reading2: ev && (ev.rank.includes('Lễ Trọng') || ev.rank.includes('Chúa Nhật'))
+          ? { ref: "Ep 5, 1-2", text: "Anh em hãy bắt chước Thiên Chúa, vì anh em là con cái được Người yêu thương, và hãy sống trong tình bác ái như Đức Kitô đã yêu thương chúng ta." }
+          : null,
+        gospel: { ref: "Mt 5, 13-16", text: "Chính anh em là muối cho đời... Chính anh em là ánh sáng cho trần gian. Ánh sáng của anh em phải chiếu giãi trước mặt thiên hạ, để họ thấy những công việc tốt đẹp anh em làm, mà tôn vinh Cha của anh em." },
+        reflection: `Trong ngày "${name || 'hôm nay'}", Lời Chúa mời gọi chúng ta sống bình an, tin tưởng và lan tỏa yêu thương đến những người xung quanh.`
+      };
+    }
+
+    // =========================================================================
+    // 2. STATE & HELPERS
+    // =========================================================================
+    const PATRON_STORAGE_KEY = 'catholic_calendar_patrons_v1';
+    const THEME_STORAGE_KEY = 'catholic_calendar_theme';
+
+    const state = {
+      selectedYear: 2027,
+      activeTab: 'list', // 'list' | 'calendar' | 'word'
+      searchQuery: '',
+      monthFilter: 'all',
+      quickFilter: 'all', // 'all' | 'obligation' | 'solemnity' | 'fasting'
+      colorFilter: null, // 'Trắng' | 'Đỏ' | 'Tím' | null
+      calMonth: 1, // 1..12
+      calSelectedDate: '2027-01-01',
+      selectedWordEventDate: null,
+      selectedWordEventName: null,
+      patrons: loadPatrons()
+    };
+
+    function loadPatrons() {
+      try {
+        const raw = localStorage.getItem(PATRON_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      // Mẫu mặc định để người dùng dễ hình dung
+      return [
+        { id: 'sample-1', person: 'Mẫu: Bổn mạng gia đình', saint: 'Thánh Giuse', day: 19, month: 3 }
+      ];
+    }
+
+    function savePatrons() {
+      try {
+        localStorage.setItem(PATRON_STORAGE_KEY, JSON.stringify(state.patrons));
+      } catch (e) {}
+      updatePatronUI();
+    }
+
+    function updatePatronUI() {
+      const badge = document.getElementById('patron-count-badge');
+      if (badge) badge.textContent = state.patrons.length;
+
+      const inlineList = document.getElementById('patron-inline-list');
+      const modalList = document.getElementById('patron-modal-list');
+
+      if (state.patrons.length === 0) {
+        const emptyHtml = `<p class="text-xs text-slate-500 dark:text-slate-400 col-span-full py-2">Chưa có ngày bổn mạng nào được lưu. Nhấn "+ Thêm / Quản lý" để tạo mới.</p>`;
+        if (inlineList) inlineList.innerHTML = emptyHtml;
+        if (modalList) modalList.innerHTML = emptyHtml;
+        return;
+      }
+
+      if (inlineList) {
+        inlineList.innerHTML = state.patrons.map(p => `
+          <div class="p-3 rounded-xl bg-gold-50/60 dark:bg-slate-800/60 border border-gold-200/70 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm text-slate-900 dark:text-white truncate">${p.saint}</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 truncate">${p.person}</div>
+            </div>
+            <span class="px-2 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-gold-800 dark:text-gold-300 border border-gold-200 dark:border-slate-700 shrink-0">
+              ${String(p.day).padStart(2, '0')}/${String(p.month).padStart(2, '0')}
+            </span>
+          </div>
+        `).join('');
+      }
+
+      if (modalList) {
+        modalList.innerHTML = state.patrons.map(p => `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm text-slate-900 dark:text-white">${p.saint} <span class="text-xs font-normal text-gold-700 dark:text-gold-400">(${String(p.day).padStart(2, '0')}/${String(p.month).padStart(2, '0')})</span></div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 truncate">${p.person}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-edit-id="${p.id}" class="patron-edit-btn p-1.5 rounded-lg text-slate-500 hover:text-gold-700 hover:bg-gold-100 dark:hover:bg-slate-700 transition" title="Sửa">
+                <i class="ph-bold ph-pencil-simple"></i>
+              </button>
+              <button type="button" data-del-id="${p.id}" class="patron-del-btn p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-slate-700 transition" title="Xóa">
+                <i class="ph-bold ph-trash"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        modalList.querySelectorAll('.patron-edit-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.patrons.find(x => x.id === btn.dataset.editId);
+            if (!item) return;
+            document.getElementById('patron-edit-id').value = item.id;
+            document.getElementById('patron-person').value = item.person;
+            document.getElementById('patron-saint').value = item.saint;
+            document.getElementById('patron-day').value = item.day;
+            document.getElementById('patron-month').value = item.month;
+            document.getElementById('patron-submit-btn').textContent = 'Cập nhật';
+            document.getElementById('patron-cancel-edit').classList.remove('hidden');
+          });
+        });
+
+        modalList.querySelectorAll('.patron-del-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.patrons = state.patrons.filter(x => x.id !== btn.dataset.delId);
+            savePatrons();
+            showToast('Đã xóa ngày bổn mạng');
+            if (state.activeTab === 'calendar') renderCalendarView();
+          });
+        });
+      }
+    }
+
+    function getYearData(year) {
+      return LITURGICAL_DATA.years.find(y => y.year === year) || LITURGICAL_DATA.years[0];
+    }
+
+    function formatVNDate(isoDate) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const weekdays = ['Chúa Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+      return `${weekdays[dt.getDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+    }
+
+    function formatShortDate(isoDate) {
+      const [, m, d] = isoDate.split('-');
+      return `${d}/${m}`;
+    }
+
+    function getWeekdayShort(isoDate) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const weekdays = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+      return weekdays[dt.getDay()];
+    }
+
+    function getVestmentStyles(color) {
+      switch (color) {
+        case 'Đỏ':
+          return {
+            dot: 'bg-red-700',
+            bar: 'bg-red-700',
+            badge: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300 border border-red-200 dark:border-red-800',
+            cardBorder: 'border-l-4 border-l-red-700'
+          };
+        case 'Tím':
+          return {
+            dot: 'bg-purple-700',
+            bar: 'bg-purple-700',
+            badge: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300 border border-purple-200 dark:border-purple-800',
+            cardBorder: 'border-l-4 border-l-purple-700'
+          };
+        case 'Tím/Trắng':
+          return {
+            dot: 'swatch-purple-white border border-purple-300',
+            bar: 'bg-gradient-to-r from-purple-700 via-purple-500 to-gold-300',
+            badge: 'badge-purple-white border border-purple-300/60',
+            cardBorder: 'border-l-4 border-l-purple-600'
+          };
+        default: // Trắng
+          return {
+            dot: 'bg-white border border-gold-400',
+            bar: 'bg-gradient-to-r from-gold-200 via-white to-gold-300',
+            badge: 'bg-[#fffdf7] text-gold-900 dark:bg-slate-800 dark:text-gold-200 border border-gold-300/80 dark:border-gold-700/60',
+            cardBorder: 'border-l-4 border-l-gold-300'
+          };
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // 3. RENDER FUNCTIONS
+    // =========================================================================
+    function renderYearTabs() {
+      const container = document.getElementById('year-tabs');
+      container.innerHTML = LITURGICAL_DATA.years.map(item => {
+        const active = item.year === state.selectedYear;
+        return `
+          <button
+            data-year="${item.year}"
+            class="px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all shrink-0 ${
+              active
+                ? 'bg-gold-500 text-white shadow-sm'
+                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-gold-200/70 dark:border-slate-700 hover:bg-gold-50 dark:hover:bg-slate-800'
+            }"
+          >
+            ${item.year}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedYear = Number(btn.dataset.year);
+          state.calSelectedDate = `${state.selectedYear}-${String(state.calMonth).padStart(2, '0')}-01`;
+          renderAll();
+        });
+      });
+
+      const yd = getYearData(state.selectedYear);
+      document.getElementById('year-cycle-badge').innerHTML = `
+        <i class="ph-bold ph-book-open text-gold-600 dark:text-gold-400"></i>
+        <span>Chúa Nhật: <b>Năm ${yd.sunday_cycle}</b></span>
+        <span class="text-gold-300">|</span>
+        <span>Ngày thường: <b>${yd.weekday_cycle}</b></span>
+      `;
+      document.getElementById('header-cycle-info').textContent = `Năm ${yd.sunday_cycle} • ${yd.weekday_cycle}`;
+    }
+
+    function renderKeyDates() {
+      const yd = getYearData(state.selectedYear);
+      const kd = yd.key_dates;
+      const cards = [
+        { label: 'Thứ Tư Lễ Tro', date: kd.ash_wednesday, sub: 'Bắt đầu Mùa Chay', icon: 'ph-fire', color: 'text-purple-700 dark:text-purple-300 bg-purple-100/80 dark:bg-purple-900/30 border-purple-200/80 dark:border-purple-800/60' },
+        { label: 'Chúa Nhật Phục Sinh', date: kd.easter_sunday, sub: 'Đại lễ trọng nhất', icon: 'ph-sun', color: 'text-gold-800 dark:text-gold-200 bg-gold-100/70 dark:bg-gold-900/30 border-gold-300/80 dark:border-gold-800/60' },
+        { label: 'Lễ Chúa Thánh Thần Hiện Xuống', date: kd.pentecost, sub: 'Kết thúc Mùa Phục Sinh', icon: 'ph-flame', color: 'text-red-700 dark:text-red-300 bg-red-100/80 dark:bg-red-900/30 border-red-200/80 dark:border-red-800/60' },
+        { label: 'Chúa Nhật I Mùa Vọng', date: kd.advent_1, sub: 'Mở đầu năm phụng vụ mới', icon: 'ph-sparkle', color: 'text-purple-700 dark:text-purple-300 bg-purple-100/80 dark:bg-purple-900/30 border-purple-200/80 dark:border-purple-800/60' }
+      ];
+
+      document.getElementById('key-dates-grid').innerHTML = cards.map(c => `
+        <div class="rounded-2xl p-3.5 sm:p-4 bg-white dark:bg-slate-900 border border-gold-200/70 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${c.label}</span>
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center border ${c.color}">
+              <i class="ph-bold ${c.icon} text-sm"></i>
+            </span>
+          </div>
+          <div class="font-serif font-bold text-lg sm:text-xl text-slate-900 dark:text-white tracking-tight">
+            ${formatShortDate(c.date)}/${state.selectedYear}
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${c.sub}</p>
+        </div>
+      `).join('');
+    }
+
+    function getFilteredEvents() {
+      const yd = getYearData(state.selectedYear);
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return yd.events.filter(ev => {
+        const month = Number(ev.date.split('-')[1]);
+        if (state.monthFilter !== 'all' && month !== Number(state.monthFilter)) return false;
+        if (q && !ev.name.toLowerCase().includes(q) && !ev.rank.toLowerCase().includes(q)) return false;
+        if (state.quickFilter === 'obligation' && !ev.is_obligation) return false;
+        if (state.quickFilter === 'solemnity' && !ev.rank.toLowerCase().includes('lễ trọng')) return false;
+        if (state.quickFilter === 'fasting' && !ev.fasting_abstinence) return false;
+        if (state.colorFilter) {
+          if (state.colorFilter === 'Tím' && !ev.color.includes('Tím')) return false;
+          if (state.colorFilter === 'Trắng' && !ev.color.includes('Trắng')) return false;
+          if (state.colorFilter === 'Đỏ' && !ev.color.includes('Đỏ')) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderListView() {
+      const events = getFilteredEvents();
+      const total = getYearData(state.selectedYear).events.length;
+      document.getElementById('event-summary-count').textContent = `Hiển thị ${events.length} / ${total} ngày lễ trong năm ${state.selectedYear}`;
+
+      const container = document.getElementById('events-list-container');
+      if (events.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-200 dark:border-slate-700">
+            <i class="ph-duotone ph-calendar-x text-4xl text-slate-400 mb-2"></i>
+            <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Không tìm thấy ngày lễ nào phù hợp với bộ lọc hiện tại.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Group by month
+      const groups = {};
+      events.forEach(ev => {
+        const m = Number(ev.date.split('-')[1]);
+        if (!groups[m]) groups[m] = [];
+        groups[m].push(ev);
+      });
+
+      container.innerHTML = Object.keys(groups).sort((a, b) => a - b).map(month => {
+        const itemsHtml = groups[month].map(ev => {
+          const st = getVestmentStyles(ev.color);
+          const d = ev.date.split('-')[2];
+          const w = getWeekdayShort(ev.date);
+          const isSunday = w === 'CN';
+          return `
+            <button
+              type="button"
+              data-ev-json='${JSON.stringify(ev).replace(/'/g, "&apos;")}'
+              class="ev-card w-full text-left flex items-center gap-3 sm:gap-4 p-3 sm:p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-gold-400 dark:hover:border-gold-600 hover:shadow-sm transition-all ${st.cardBorder}"
+            >
+              <div class="w-12 sm:w-14 shrink-0 text-center py-1 rounded-lg bg-slate-50 dark:bg-slate-800/70">
+                <div class="text-[10px] font-bold uppercase ${isSunday ? 'text-red-600 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'}">${w}</div>
+                <div class="font-serif font-bold text-lg leading-none mt-0.5 text-slate-900 dark:text-white">${d}</div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
+                  ${ev.name}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    ${ev.rank}
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium ${st.badge}">
+                    <span class="w-2 h-2 rounded-full ${st.dot}"></span> ${ev.color}
+                  </span>
+                  ${ev.is_obligation ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">Lễ buộc</span>` : ''}
+                  ${ev.fasting_abstinence ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-100 text-purple-900 dark:bg-purple-900/40 dark:text-purple-200 border border-purple-200 dark:border-purple-800/60">Ăn chay - Kiêng thịt</span>` : ''}
+                </div>
+              </div>
+              <i class="ph ph-caret-right text-slate-400 shrink-0 hidden sm:block"></i>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <h3 class="font-serif font-bold text-sm sm:text-base text-gold-800 dark:text-gold-300">Tháng ${month} / ${state.selectedYear}</h3>
+              <span class="flex-1 h-px bg-gold-200/70 dark:bg-slate-800"></span>
+              <span class="text-[11px] font-medium text-slate-400">${groups[month].length} ngày lễ</span>
+            </div>
+            <div class="space-y-2">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.ev-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ev = JSON.parse(btn.dataset.evJson.replace(/&apos;/g, "'"));
+          openEventModal(ev);
+        });
+      });
+    }
+
+    function renderCalendarView() {
+      const y = state.selectedYear;
+      const m = state.calMonth;
+      document.getElementById('cal-month-title').textContent = `Tháng ${m} / ${y}`;
+
+      // Month quick pills
+      const pillsEl = document.getElementById('cal-month-pills');
+      pillsEl.innerHTML = Array.from({ length: 12 }, (_, i) => {
+        const mm = i + 1;
+        const active = mm === m;
+        return `
+          <button data-cal-m="${mm}" class="px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0 transition ${
+            active ? 'bg-gold-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-gold-100 dark:hover:bg-slate-700'
+          }">T${mm}</button>
+        `;
+      }).join('');
+      pillsEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calMonth = Number(btn.dataset.calM);
+          renderCalendarView();
+        });
+      });
+
+      const yd = getYearData(y);
+      const eventsByDate = {};
+      yd.events.forEach(ev => {
+        if (!eventsByDate[ev.date]) eventsByDate[ev.date] = [];
+        eventsByDate[ev.date].push(ev);
+      });
+
+      const firstDay = new Date(y, m - 1, 1).getDay(); // 0=CN..6=T7
+      const daysInMonth = new Date(y, m, 0).getDate();
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) {
+        cells += `<div class="min-h-[76px] sm:min-h-[96px] rounded-xl"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dayEvents = eventsByDate[iso] || [];
+        const dayPatrons = state.patrons.filter(p => Number(p.month) === m && Number(p.day) === d);
+        const isSelected = state.calSelectedDate === iso;
+        const isSunday = new Date(y, m - 1, d).getDay() === 0;
+        const lunar = convertSolar2Lunar(d, m, y, 7);
+        const isLunarFirst = lunar.day === 1;
+        const lunarLabel = isLunarFirst ? `1/${lunar.month}` : `${lunar.day}/${lunar.month}`;
+
+        const dots = dayEvents.map(ev => {
+          const st = getVestmentStyles(ev.color);
+          return `<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${st.dot} shrink-0" title="${ev.name}"></span>`;
+        }).join('');
+        const patronDot = dayPatrons.length > 0 ? `<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-gold-500 shrink-0" title="Bổn mạng cá nhân"></span>` : '';
+
+        const eventNamePreview = dayEvents.map(ev => `
+          <div class="text-[9px] sm:text-[10px] leading-tight text-slate-700 dark:text-slate-200 font-medium line-clamp-2 break-words" title="${ev.name}">
+            ${ev.name}
+          </div>
+        `).join('');
+
+        cells += `
+          <button
+            type="button"
+            data-iso="${iso}"
+            title="${dayEvents.map(e => e.name).join(' • ')}"
+            class="cal-day-btn min-h-[76px] sm:min-h-[96px] p-1 sm:p-1.5 rounded-xl flex flex-col justify-between text-left border transition-all overflow-hidden ${
+              isSelected
+                ? 'bg-gold-100/90 dark:bg-gold-900/40 border-gold-500 shadow-sm ring-1 ring-gold-400'
+                : 'bg-white dark:bg-slate-900 border-slate-200/60 dark:border-slate-800 hover:border-gold-300'
+            }"
+          >
+            <div class="w-full flex items-start justify-between gap-0.5">
+              <span class="text-xs sm:text-sm font-bold leading-none ${isSunday ? 'text-red-600 dark:text-red-400' : 'text-slate-800 dark:text-slate-200'}">${d}</span>
+              <span class="text-[9px] sm:text-[10px] leading-none ${isLunarFirst ? 'font-bold text-red-600 dark:text-red-400' : 'text-slate-400 dark:text-slate-500'}">${lunarLabel}</span>
+            </div>
+            <div class="w-full space-y-0.5 my-1">
+              ${eventNamePreview}
+            </div>
+            <div class="flex flex-wrap items-center gap-0.5">${dots}${patronDot}</div>
+          </button>
+        `;
+      }
+
+      const grid = document.getElementById('calendar-days-grid');
+      grid.innerHTML = cells;
+      grid.querySelectorAll('.cal-day-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calSelectedDate = btn.dataset.iso;
+          renderCalendarView();
+        });
+      });
+
+      renderCalendarSelectedPanel(eventsByDate);
+    }
+
+    function renderCalendarSelectedPanel(eventsByDate) {
+      const iso = state.calSelectedDate;
+      if (!iso) return;
+      document.getElementById('cal-selected-date-label').textContent = formatVNDate(iso);
+      document.getElementById('cal-selected-lunar-label').textContent = formatLunarStr(iso);
+      const [, mStr, dStr] = iso.split('-');
+      const m = Number(mStr), d = Number(dStr);
+
+      const evs = eventsByDate[iso] || [];
+      const patrons = state.patrons.filter(p => Number(p.month) === m && Number(p.day) === d);
+      const container = document.getElementById('cal-selected-events');
+
+      if (evs.length === 0 && patrons.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-xs text-slate-500 dark:text-slate-400">
+            <i class="ph-duotone ph-church text-3xl text-slate-300 dark:text-slate-600 mb-2"></i>
+            <p>Không có ngày lễ đặc biệt trong danh sách tóm tắt vào ngày này.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = evs.map(ev => {
+        const st = getVestmentStyles(ev.color);
+        return `
+          <button type="button" data-ev-json='${JSON.stringify(ev).replace(/'/g, "&apos;")}' class="cal-ev-detail w-full text-left p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 hover:border-gold-400 transition ${st.cardBorder}">
+            <div class="font-semibold text-sm text-slate-900 dark:text-white">${ev.name}</div>
+            <div class="flex flex-wrap gap-1.5 mt-1.5">
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${ev.rank}</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium ${st.badge}"><span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${ev.color}</span>
+              ${ev.is_obligation ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900">Lễ buộc</span>` : ''}
+              ${ev.fasting_abstinence ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-100 text-purple-900">Ăn chay</span>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      html += patrons.map(p => `
+        <div class="p-3 rounded-xl bg-gold-50/80 dark:bg-gold-900/20 border border-gold-200 dark:border-gold-800/60">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-gold-800 dark:text-gold-300">
+            <i class="ph-bold ph-heart"></i> Bổn Mạng cá nhân
+          </div>
+          <div class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">${p.saint}</div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${p.person}</div>
+        </div>
+      `).join('');
+
+      container.innerHTML = html;
+      container.querySelectorAll('.cal-ev-detail').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ev = JSON.parse(btn.dataset.evJson.replace(/&apos;/g, "'"));
+          openEventModal(ev);
+        });
+      });
+    }
+
+    function renderWordView() {
+      const yd = getYearData(state.selectedYear);
+      const selectEl = document.getElementById('word-event-select');
+
+      selectEl.innerHTML = yd.events.map(ev => {
+        const key = `${ev.date}|${ev.name}`;
+        const selected = (state.selectedWordEventDate === ev.date && state.selectedWordEventName === ev.name) ? 'selected' : '';
+        return `<option value="${key.replace(/"/g, '&quot;')}" ${selected}>${formatShortDate(ev.date)} - ${ev.name}</option>`;
+      }).join('');
+
+      let currentEv = yd.events.find(e => e.date === state.selectedWordEventDate && e.name === state.selectedWordEventName);
+      if (!currentEv) {
+        currentEv = yd.events.find(e => e.name.includes('Phục Sinh')) || yd.events[0];
+        state.selectedWordEventDate = currentEv.date;
+        state.selectedWordEventName = currentEv.name;
+        selectEl.value = `${currentEv.date}|${currentEv.name}`;
+      }
+
+      const reading = getReadingForEvent(currentEv);
+      const st = getVestmentStyles(currentEv.color);
+      const container = document.getElementById('word-content-container');
+
+      container.innerHTML = `
+        <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-gold-200/80 dark:border-slate-800 shadow-sm ${st.cardBorder}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold text-gold-700 dark:text-gold-400">${formatVNDate(currentEv.date)} • ${formatLunarStr(currentEv.date)}</p>
+              <h3 class="font-serif font-bold text-lg sm:text-xl text-slate-900 dark:text-white mt-0.5">${currentEv.name}</h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${st.badge}">
+              <span class="w-2.5 h-2.5 rounded-full ${st.dot}"></span> Áo lễ ${currentEv.color}
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-700 dark:text-gold-400">Bài đọc 1</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${reading.reading1.ref}</span>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${reading.reading1.text}</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-700 dark:text-gold-400">Đáp ca (Thánh Vịnh)</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${reading.psalm.ref}</span>
+            </div>
+            <p class="text-sm italic font-medium text-slate-800 dark:text-slate-100 leading-relaxed">Đáp: "${reading.psalm.response}"</p>
+          </div>
+        </div>
+
+        ${reading.reading2 ? `
+          <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-700 dark:text-gold-400">Bài đọc 2</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${reading.reading2.ref}</span>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${reading.reading2.text}</p>
+          </div>
+        ` : ''}
+
+        <div class="p-5 rounded-2xl bg-gold-50/80 dark:bg-gold-900/20 border border-gold-300/70 dark:border-gold-800/60 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-red-700 dark:text-red-400 inline-flex items-center gap-1.5">
+              <i class="ph-bold ph-cross"></i> Tin Mừng
+            </span>
+            <span class="text-xs font-semibold text-gold-800 dark:text-gold-300">${reading.gospel.ref}</span>
+          </div>
+          <p class="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed">${reading.gospel.text}</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Suy niệm ngắn</span>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${reading.reflection}</p>
+        </div>
+      `;
+    }
+
+    function openEventModal(ev) {
+      const st = getVestmentStyles(ev.color);
+      const reading = getReadingForEvent(ev);
+      document.getElementById('modal-color-bar').className = `h-2.5 w-full ${st.bar}`;
+      document.getElementById('modal-date-str').textContent = formatVNDate(ev.date);
+      document.getElementById('modal-lunar-str').textContent = formatLunarStr(ev.date);
+      document.getElementById('modal-title').textContent = ev.name;
+      document.getElementById('modal-rank').textContent = ev.rank;
+      document.getElementById('modal-vestment').innerHTML = `<span class="w-3 h-3 rounded-full ${st.dot}"></span> ${ev.color}`;
+      document.getElementById('modal-type').textContent = ev.type;
+
+      let badges = '';
+      if (ev.is_obligation) {
+        badges += `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-300"><i class="ph-bold ph-bell-ringing"></i> Lễ buộc tham dự Thánh lễ</span>`;
+      }
+      if (ev.fasting_abstinence) {
+        badges += `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-900 dark:bg-purple-900/40 dark:text-purple-200"><i class="ph-bold ph-prohibit"></i> Giữ chay & kiêng thịt</span>`;
+      }
+      document.getElementById('modal-badges').innerHTML = badges;
+
+      const notes = [];
+      if (ev.type.includes('Cố định')) {
+        notes.push('• Đây là ngày lễ cố định, luôn mừng kính vào cùng một ngày Dương lịch hằng năm.');
+      } else {
+        notes.push('• Đây là ngày lễ di động, thay đổi hằng năm xoay quanh Chúa Nhật Phục Sinh hoặc các Chúa nhật Mùa Giáng Sinh/Mùa Vọng.');
+      }
+      if (ev.is_obligation) {
+        notes.push('• Các tín hữu có nghĩa vụ tham dự Thánh lễ trọn vẹn trong ngày lễ này.');
+      }
+      if (ev.fasting_abstinence) {
+        notes.push('• Luật Hội Thánh quy định giữ chay (người từ 18 đến 60 tuổi) và kiêng thịt (từ 14 tuổi trở lên) trong ngày này.');
+      }
+      document.getElementById('modal-notes').innerHTML = notes.map(n => `<p>${n}</p>`).join('');
+
+      document.getElementById('modal-word-preview').innerHTML = `
+        <div class="font-bold text-gold-800 dark:text-gold-300 flex items-center gap-1.5">
+          <i class="ph-bold ph-book-open-text"></i> Lời Chúa: ${reading.gospel.ref}
+        </div>
+        <p class="text-slate-600 dark:text-slate-300 line-clamp-2">${reading.gospel.text}</p>
+      `;
+
+      const openWordBtn = document.getElementById('modal-open-word-btn');
+      openWordBtn.onclick = () => {
+        state.selectedWordEventDate = ev.date;
+        state.selectedWordEventName = ev.name;
+        const modal = document.getElementById('event-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        window._setTab('word');
+      };
+
+      const modal = document.getElementById('event-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderAll() {
+      renderYearTabs();
+      renderKeyDates();
+      renderListView();
+      if (state.activeTab === 'calendar') renderCalendarView();
+      if (state.activeTab === 'word') renderWordView();
+      updatePatronUI();
+    }
+
+    // =========================================================================
+    // 4. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').className = 'ph-bold ph-sun text-lg';
+      }
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+        document.getElementById('theme-icon').className = isDark ? 'ph-bold ph-sun text-lg' : 'ph-bold ph-moon text-lg';
+      });
+    }
+
+    function initControls() {
+      // Tab switching
+      const tabListBtn = document.getElementById('tab-btn-list');
+      const tabCalBtn = document.getElementById('tab-btn-calendar');
+      const tabWordBtn = document.getElementById('tab-btn-word');
+      const viewList = document.getElementById('view-list');
+      const viewCal = document.getElementById('view-calendar');
+      const viewWord = document.getElementById('view-word');
+
+      const activeBtnCls = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm';
+      const inactiveBtnCls = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+
+      const setTab = (tab) => {
+        state.activeTab = tab;
+        viewList.classList.toggle('hidden', tab !== 'list');
+        viewCal.classList.toggle('hidden', tab !== 'calendar');
+        viewWord.classList.toggle('hidden', tab !== 'word');
+        tabListBtn.className = tab === 'list' ? activeBtnCls : inactiveBtnCls;
+        tabCalBtn.className = tab === 'calendar' ? activeBtnCls : inactiveBtnCls;
+        tabWordBtn.className = tab === 'word' ? activeBtnCls : inactiveBtnCls;
+        if (tab === 'calendar') renderCalendarView();
+        if (tab === 'word') renderWordView();
+      };
+      window._setTab = setTab;
+
+      tabListBtn.addEventListener('click', () => setTab('list'));
+      tabCalBtn.addEventListener('click', () => setTab('calendar'));
+      tabWordBtn.addEventListener('click', () => setTab('word'));
+
+      document.getElementById('word-event-select').addEventListener('change', (e) => {
+        const [dt, name] = e.target.value.split('|');
+        state.selectedWordEventDate = dt;
+        state.selectedWordEventName = name;
+        renderWordView();
+      });
+
+      // Search & Month filter
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderListView();
+      });
+      document.getElementById('month-filter').addEventListener('change', (e) => {
+        state.monthFilter = e.target.value;
+        renderListView();
+      });
+
+      // Quick filter chips
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.quickFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach(b => {
+            b.className = b.dataset.filter === state.quickFilter
+              ? 'filter-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-gold-500 text-white shadow-sm'
+              : 'filter-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-gold-100 dark:hover:bg-slate-700';
+          });
+          renderListView();
+        });
+      });
+
+      // Vestment color chips
+      document.querySelectorAll('.color-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.dataset.color;
+          state.colorFilter = state.colorFilter === c ? null : c;
+          document.querySelectorAll('.color-chip').forEach(b => {
+            if (b.dataset.color === state.colorFilter) {
+              b.classList.add('ring-2', 'ring-gold-500', 'bg-gold-50', 'dark:bg-gold-900/30');
+            } else {
+              b.classList.remove('ring-2', 'ring-gold-500', 'bg-gold-50', 'dark:bg-gold-900/30');
+            }
+          });
+          renderListView();
+        });
+      });
+
+      // Calendar prev/next
+      document.getElementById('cal-prev-month').addEventListener('click', () => {
+        if (state.calMonth > 1) state.calMonth--;
+        else state.calMonth = 12;
+        renderCalendarView();
+      });
+      document.getElementById('cal-next-month').addEventListener('click', () => {
+        if (state.calMonth < 12) state.calMonth++;
+        else state.calMonth = 1;
+        renderCalendarView();
+      });
+
+      // Event Modal close
+      const evModal = document.getElementById('event-modal');
+      const closeEvModal = () => {
+        evModal.classList.add('hidden');
+        evModal.classList.remove('flex');
+      };
+      document.getElementById('modal-close-btn').addEventListener('click', closeEvModal);
+      document.getElementById('modal-close-footer').addEventListener('click', closeEvModal);
+      evModal.addEventListener('click', (e) => { if (e.target === evModal) closeEvModal(); });
+
+      // Patron Modal
+      const pModal = document.getElementById('patron-modal');
+      const openPatronModal = () => {
+        pModal.classList.remove('hidden');
+        pModal.classList.add('flex');
+      };
+      const closePatronModal = () => {
+        pModal.classList.add('hidden');
+        pModal.classList.remove('flex');
+      };
+      document.getElementById('btn-patron-modal').addEventListener('click', openPatronModal);
+      document.getElementById('btn-open-patron-inline').addEventListener('click', openPatronModal);
+      document.getElementById('patron-modal-close').addEventListener('click', closePatronModal);
+      pModal.addEventListener('click', (e) => { if (e.target === pModal) closePatronModal(); });
+
+      const resetPatronForm = () => {
+        document.getElementById('patron-edit-id').value = '';
+        document.getElementById('patron-form').reset();
+        document.getElementById('patron-submit-btn').textContent = 'Lưu Bổn Mạng';
+        document.getElementById('patron-cancel-edit').classList.add('hidden');
+      };
+      document.getElementById('patron-cancel-edit').addEventListener('click', resetPatronForm);
+
+      document.getElementById('patron-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('patron-edit-id').value;
+        const person = document.getElementById('patron-person').value.trim();
+        const saint = document.getElementById('patron-saint').value.trim();
+        const day = Number(document.getElementById('patron-day').value);
+        const month = Number(document.getElementById('patron-month').value);
+
+        if (editId) {
+          const idx = state.patrons.findIndex(x => x.id === editId);
+          if (idx > -1) state.patrons[idx] = { id: editId, person, saint, day, month };
+          showToast('Đã cập nhật ngày bổn mạng');
+        } else {
+          state.patrons.push({ id: 'p-' + Date.now(), person, saint, day, month });
+          showToast('Đã thêm ngày bổn mạng mới');
+        }
+        savePatrons();
+        resetPatronForm();
+        if (state.activeTab === 'calendar') renderCalendarView();
+      });
+
+      // PWA Install Prompt
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+      const pwaModal = document.getElementById('pwa-modal');
+      const closePwaModal = () => {
+        pwaModal.classList.add('hidden');
+        pwaModal.classList.remove('flex');
+      };
+      document.getElementById('btn-install-pwa').addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else {
+          pwaModal.classList.remove('hidden');
+          pwaModal.classList.add('flex');
+        }
+      });
+      document.getElementById('pwa-modal-close').addEventListener('click', closePwaModal);
+      document.getElementById('pwa-modal-ok').addEventListener('click', closePwaModal);
+      pwaModal.addEventListener('click', (e) => { if (e.target === pwaModal) closePwaModal(); });
+    }
+
+    // Inject dynamic Web App Manifest so browsers recognize PWA metadata in single-file mode
+    function injectManifest() {
+      const manifest = {
+        name: "Lịch Phụng Vụ Công Giáo Việt Nam (2027 - 2031)",
+        short_name: "Lịch Công Giáo",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#faf8f3",
+        theme_color: "#b48a3e"
+      };
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(link);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      injectManifest();
+      initTheme();
+      initControls();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
