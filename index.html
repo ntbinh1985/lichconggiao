@@ -379,9 +379,9 @@
 
   <!-- MODAL: Chi tiết ngày lễ -->
   <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-gold-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-in">
-      <div id="modal-color-bar" class="h-2.5 w-full bg-gold-400"></div>
-      <div class="p-5 sm:p-6 space-y-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-gold-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-in max-h-[90vh] flex flex-col">
+      <div id="modal-color-bar" class="h-2.5 w-full bg-gold-400 shrink-0"></div>
+      <div class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
         <div class="flex items-start justify-between gap-3">
           <div>
             <p id="modal-date-str" class="text-xs font-semibold uppercase tracking-wide text-gold-700 dark:text-gold-400"></p>
@@ -394,6 +394,11 @@
         </div>
 
         <div id="modal-badges" class="flex flex-wrap gap-2"></div>
+
+        <!-- Khối Hình ảnh & Tiểu sử vị Thánh (tự động hiện khi ngày lễ có dữ liệu) -->
+        <div id="modal-saint-section" class="hidden rounded-2xl bg-gradient-to-br from-gold-50/90 to-white dark:from-slate-800/80 dark:to-slate-900 border border-gold-200/80 dark:border-gold-800/50 p-4 space-y-3">
+          <!-- Rendered by JS -->
+        </div>
 
         <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 p-4 space-y-2.5 text-sm">
           <div class="flex items-center justify-between">
@@ -548,7 +553,7 @@
             { "date": "2027-01-01", "name": "Đức Maria, Mẹ Thiên Chúa", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
             { "date": "2027-01-03", "name": "Lễ Chúa Hiển Linh (Ba Vua)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động (Chúa nhật)" },
             { "date": "2027-01-10", "name": "Lễ Chúa Giêsu Chịu Phép Rửa", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" },
-            { "date": "2027-02-02", "name": "Dâng Chúa Giêsu Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2027-02-02", "name": "Lễ Dâng Chúa Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
             { "date": "2027-02-10", "name": "Thứ Tư Lễ Tro (Bắt đầu Mùa Chay)", "rank": "Ngày thường đặc biệt", "color": "Tím", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
             { "date": "2027-03-19", "name": "Thánh Giuse, Bạn Trăm Năm Đức Maria", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
             { "date": "2027-03-21", "name": "Chúa Nhật Lễ Lá (Bắt đầu Tuần Thánh)", "rank": "Chúa Nhật", "color": "Đỏ", "is_obligation": true, "type": "Di động" },
@@ -593,7 +598,7 @@
             { "date": "2028-01-01", "name": "Đức Maria, Mẹ Thiên Chúa", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
             { "date": "2028-01-02", "name": "Lễ Chúa Hiển Linh (Ba Vua)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động (Chúa nhật)" },
             { "date": "2028-01-09", "name": "Lễ Chúa Giêsu Chịu Phép Rửa", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" },
-            { "date": "2028-02-02", "name": "Dâng Chúa Giêsu Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2028-02-02", "name": "Lễ Dâng Chúa Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
             { "date": "2028-03-01", "name": "Thứ Tư Lễ Tro (Bắt đầu Mùa Chay)", "rank": "Ngày thường đặc biệt", "color": "Tím", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
             { "date": "2028-03-19", "name": "Thánh Giuse, Bạn Trăm Năm Đức Maria", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
             { "date": "2028-03-25", "name": "Lễ Truyền Tin", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
@@ -638,7 +643,7 @@
             { "date": "2029-01-01", "name": "Đức Maria, Mẹ Thiên Chúa", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
             { "date": "2029-01-07", "name": "Lễ Chúa Hiển Linh (Ba Vua)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động (Chúa nhật)" },
             { "date": "2029-01-08", "name": "Lễ Chúa Giêsu Chịu Phép Rửa", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" },
-            { "date": "2029-02-02", "name": "Dâng Chúa Giêsu Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2029-02-02", "name": "Lễ Dâng Chúa Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
             { "date": "2029-02-14", "name": "Thứ Tư Lễ Tro (Bắt đầu Mùa Chay)", "rank": "Ngày thường đặc biệt", "color": "Tím", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
             { "date": "2029-03-19", "name": "Thánh Giuse, Bạn Trăm Năm Đức Maria", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
             { "date": "2029-03-25", "name": "Lễ Truyền Tin", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
@@ -683,7 +688,7 @@
             { "date": "2030-01-01", "name": "Đức Maria, Mẹ Thiên Chúa", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
             { "date": "2030-01-06", "name": "Lễ Chúa Hiển Linh (Ba Vua)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động (Chúa nhật)" },
             { "date": "2030-01-13", "name": "Lễ Chúa Giêsu Chịu Phép Rửa", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" },
-            { "date": "2030-02-02", "name": "Dâng Chúa Giêsu Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2030-02-02", "name": "Lễ Dâng Chúa Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
             { "date": "2030-03-06", "name": "Thứ Tư Lễ Tro (Bắt đầu Mùa Chay)", "rank": "Ngày thường đặc biệt", "color": "Tím", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
             { "date": "2030-03-19", "name": "Thánh Giuse, Bạn Trăm Năm Đức Maria", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
             { "date": "2030-03-25", "name": "Lễ Truyền Tin", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
@@ -728,7 +733,7 @@
             { "date": "2031-01-01", "name": "Đức Maria, Mẹ Thiên Chúa", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Cố định" },
             { "date": "2031-01-05", "name": "Lễ Chúa Hiển Linh (Ba Vua)", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": true, "type": "Di động (Chúa nhật)" },
             { "date": "2031-01-12", "name": "Lễ Chúa Giêsu Chịu Phép Rửa", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Di động" },
-            { "date": "2031-02-02", "name": "Dâng Chúa Giêsu Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
+            { "date": "2031-02-02", "name": "Lễ Dâng Chúa Trong Đền Thánh", "rank": "Lễ Kính", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
             { "date": "2031-02-26", "name": "Thứ Tư Lễ Tro (Bắt đầu Mùa Chay)", "rank": "Ngày thường đặc biệt", "color": "Tím", "is_obligation": false, "fasting_abstinence": true, "type": "Di động" },
             { "date": "2031-03-19", "name": "Thánh Giuse, Bạn Trăm Năm Đức Maria", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
             { "date": "2031-03-25", "name": "Lễ Truyền Tin", "rank": "Lễ Trọng", "color": "Trắng", "is_obligation": false, "type": "Cố định" },
@@ -956,6 +961,102 @@
         gospel: { ref: "Mt 5, 13-16", text: "Chính anh em là muối cho đời... Chính anh em là ánh sáng cho trần gian. Ánh sáng của anh em phải chiếu giãi trước mặt thiên hạ, để họ thấy những công việc tốt đẹp anh em làm, mà tôn vinh Cha của anh em." },
         reflection: `Trong ngày "${name || 'hôm nay'}", Lời Chúa mời gọi chúng ta sống bình an, tin tưởng và lan tỏa yêu thương đến những người xung quanh.`
       };
+    }
+
+    // =========================================================================
+    // 1.7. DỮ LIỆU HÌNH ẢNH, TIỂU SỬ, CHÂM NGÔN & ĐIỀU NOI GƯƠNG CÁC VỊ THÁNH
+    // =========================================================================
+    const SAINTS_DATA = {
+      "Thánh Giuse": {
+        title: "Thánh Giuse, Bạn Trăm Năm Đức Maria",
+        patron: "Bổn mạng Giáo Hội Hoàn Vũ, các gia đình và người lao động",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Guido_Reni_-_St._Joseph_with_the_Infant_Jesus_-_WGA19272.jpg/400px-Guido_Reni_-_St._Joseph_with_the_Infant_Jesus_-_WGA19272.jpg",
+        bio: "Là người thợ mộc công chính tại Nadarét, Thánh Giuse được Thiên Chúa trao phó sứ mạng cao cả bảo vệ Đức Maria và nuôi dưỡng Chúa Giêsu. Ngài âm thầm, khiêm nhường và luôn vâng phục thánh ý Thiên Chúa trong mọi biến cố.",
+        quote: "Sự thinh lặng của người công chính chính là lời cầu nguyện sâu xa và đáng tin cậy nhất.",
+        lesson: "Sống có trách nhiệm với gia đình, chăm chỉ lao động và biết lắng nghe trong thinh lặng giữa cuộc sống ồn ào."
+      },
+      "Mẹ Thiên Chúa": {
+        title: "Đức Maria, Mẹ Thiên Chúa",
+        patron: "Nữ Vương Hòa Bình & Mẹ của toàn thể Giáo Hội",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Salus_Populi_Romani_icon.jpg/400px-Salus_Populi_Romani_icon.jpg",
+        bio: "Ngày đầu năm mới, Giáo Hội tôn kính Đức Maria với tước hiệu cao quý nhất: Mẹ Thiên Chúa. Nhờ tiếng 'Xin vâng' trọn vẹn của Mẹ, Ngôi Lời đã nhập thể làm người để cứu độ nhân loại.",
+        quote: "Này tôi là tôi tớ Chúa, xin Chúa cứ làm cho tôi như lời sứ thần truyền. (Lc 1, 38)",
+        lesson: "Bắt đầu mọi kế hoạch trong đời bằng sự phó thác và tin tưởng vào sự dẫn dắt của Thiên Chúa."
+      },
+      "Gioan Tẩy Giả": {
+        title: "Thánh Gioan Tẩy Giả",
+        patron: "Vị Tiền Hô dọn đường cho Chúa",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Leonardo_da_Vinci_-_Saint_John_the_Baptist_C2RMF_retouched.jpg/400px-Leonardo_da_Vinci_-_Saint_John_the_Baptist_C2RMF_retouched.jpg",
+        bio: "Là con của ông Dacaria và bà Êlisabét, Thánh Gioan sống đời khổ hạnh nơi hoang địa để kêu gọi dân chúng sám hối và chuẩn bị tâm hồn đón chờ Đấng Cứu Thế.",
+        quote: "Người phải nổi bật lên, còn thầy phải lu mờ đi. (Ga 3, 30)",
+        lesson: "Sống khiêm tốn, ngay thẳng và can đảm làm chứng cho sự thật dù phải đối diện với khó khăn."
+      },
+      "Phêrô và Thánh Phaolô": {
+        title: "Thánh Phêrô & Thánh Phaolô Tông Đồ",
+        patron: "Hai trụ cột vĩ đại của Hội Thánh",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/El_Greco_-_Saint_Peter_and_Saint_Paul_-_WGA10531.jpg/400px-El_Greco_-_Saint_Peter_and_Saint_Paul_-_WGA10531.jpg",
+        bio: "Thánh Phêrô (người đánh cá ở Galilê) được Chúa trao quyền lãnh đạo Hội Thánh. Thánh Phaolô (Tông đồ dân ngoại) đi khắp thế giới rao giảng Tin Mừng. Cả hai đều chịu tử đạo tại Rôma.",
+        quote: "Thầy biết con yêu mến Thầy. (Ga 21, 17) • Tôi đã chiến đấu trong cuộc thi đấu cao đẹp. (2 Tm 4, 7)",
+        lesson: "Dù từng yếu đuối hay lầm lỗi, nếu biết khiêm nhường ăn năn và yêu mến Chúa, ta vẫn có thể làm nên những điều lớn lao."
+      },
+      "Hồn Xác Lên Trời": {
+        title: "Đức Maria Hồn Xác Lên Trời",
+        patron: "Mùa Mừng & Niềm Hy Vọng của người tín hữu",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Titian_Assunta.jpg/400px-Titian_Assunta.jpg",
+        bio: "Mừng tín điều Đức Trinh Nữ Maria sau khi hoàn tất cuộc đời dương thế đã được đưa cả hồn lẫn xác về hưởng vinh quang trên Thiên Đàng bên Con của Mẹ.",
+        quote: "Linh hồn tôi ngợi khen Đức Chúa, thần trí tôi hớn hở vui mừng vì Thiên Chúa, Đấng cứu độ tôi. (Lc 1, 46-47)",
+        lesson: "Luôn hướng lòng về những giá trị vĩnh cửu và giữ gìn tâm hồn trong sạch giữa đời thường."
+      },
+      "Sinh Nhật Đức Maria": {
+        title: "Sinh Nhật Đức Trinh Nữ Maria",
+        patron: "Rạng đông của kỷ nguyên cứu độ",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Bartolom%C3%A9_Esteban_Murillo_-_The_Immaculate_Conception_of_Los_Venerables.jpg/400px-Bartolom%C3%A9_Esteban_Murillo_-_The_Immaculate_Conception_of_Los_Venerables.jpg",
+        bio: "Giáo Hội mừng sinh nhật Đức Maria như bình minh báo hiệu ánh sáng Đức Kitô sắp tỏa rạng. Cuộc đời đơn sơ của Mẹ là khởi đầu cho kế hoạch yêu thương của Thiên Chúa.",
+        quote: "Hồng ân Chúa thật lớn lao đối với những ai có tâm hồn khiêm hạ.",
+        lesson: "Biết trân trọng những khởi đầu nhỏ bé và lan tỏa niềm vui bình an cho người thân quanh mình."
+      },
+      "Vô Nhiễm Nguyên Tội": {
+        title: "Đức Maria Vô Nhiễm Nguyên Tội",
+        patron: "Bổn mạng của nhiều giáo xứ và hội dòng",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Immaculate_Conception_by_Murillo.jpg/400px-Immaculate_Conception_by_Murillo.jpg",
+        bio: "Ngay từ giây phút đầu tiên được thụ thai trong lòng bà thánh Anna, Đức Maria đã được Thiên Chúa gìn giữ khỏi mọi vết nhơ tội nguyên tổ để xứng đáng làm Mẹ Đấng Cứu Thế.",
+        quote: "Mừng vui lên, hỡi Đấng đầy ân sủng, Đức Chúa ở cùng bà. (Lc 1, 28)",
+        lesson: "Kiên trì giữ gìn sự trong sáng trong suy nghĩ, lời nói và hành động mỗi ngày."
+      },
+      "Tử Đạo Việt Nam": {
+        title: "117 Thánh Tử Đạo Việt Nam",
+        patron: "Bổn mạng Giáo Hội Công Giáo Việt Nam",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Vietnamese_Martyrs.jpg/400px-Vietnamese_Martyrs.jpg",
+        bio: "Gồm các giám mục, linh mục, tu sĩ và giáo dân thuộc mọi tầng lớp đã anh dũng hy sinh mạng sống từ thế kỷ XVII đến XIX để bảo vệ đức tin Công Giáo tại Việt Nam.",
+        quote: "Thà chịu mất đầu chứ không chịu chối đạo.",
+        lesson: "Sống đức tin trung thành, yêu quê hương đất nước và kiên vững trước những thử thách của cuộc sống."
+      },
+      "Các Thánh Nam Nữ": {
+        title: "Lễ Các Thánh Nam Nữ",
+        patron: "Tất cả những ai đang hưởng phúc Thiên Đàng",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Fra_Angelico_-_Christ_Glorified_in_the_Court_of_Heaven_-_WGA00578.jpg/400px-Fra_Angelico_-_Christ_Glorified_in_the_Court_of_Heaven_-_WGA00578.jpg",
+        bio: "Giáo Hội tôn kính vô số vị thánh đã được tuyên phong lẫn những người sống âm thầm thánh thiện nhưng không ai biết đến trên trần gian.",
+        quote: "Phúc thay ai có tâm hồn nghèo khó, vì Nước Trời là của họ. (Mt 5, 3)",
+        lesson: "Nên thánh không phải làm những việc phi thường, mà là làm những việc bình thường với một tình yêu phi thường."
+      },
+      "Thánh Gia Thất": {
+        title: "Thánh Gia: Chúa Giêsu, Đức Maria & Thánh Giuse",
+        patron: "Mẫu gương tuyệt vời cho mọi gia đình Kitô hữu",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Bartolom%C3%A9_Esteban_Murillo_-_The_Holy_Family_with_a_Little_Bird_-_WGA16359.jpg/400px-Bartolom%C3%A9_Esteban_Murillo_-_The_Holy_Family_with_a_Little_Bird_-_WGA16359.jpg",
+        bio: "Gia đình Nadarét dù đơn sơ, từng trải qua cảnh tị nạn và lao động vất vả, nhưng luôn tràn đầy sự yêu thương, lắng nghe và hiệp nhất trong Thiên Chúa.",
+        quote: "Chúa Giêsu ngày càng thêm khôn ngoan, thêm cao lớn và thêm ân nghĩa đối với Thiên Chúa và người ta. (Lc 2, 52)",
+        lesson: "Dành thời gian cho gia đình, biết tha thứ, nhẫn nhịn và cùng nhau cầu nguyện mỗi tối."
+      }
+    };
+
+    function getSaintForEvent(ev) {
+      const name = (ev && ev.name) ? ev.name.toLowerCase() : '';
+      for (const key of Object.keys(SAINTS_DATA)) {
+        if (name.includes(key.toLowerCase())) {
+          return SAINTS_DATA[key];
+        }
+      }
+      return null;
     }
 
     // =========================================================================
@@ -1548,6 +1649,43 @@
         badges += `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-900 dark:bg-purple-900/40 dark:text-purple-200"><i class="ph-bold ph-prohibit"></i> Giữ chay & kiêng thịt</span>`;
       }
       document.getElementById('modal-badges').innerHTML = badges;
+
+      // Render thông tin vị Thánh nếu ngày lễ có dữ liệu trong SAINTS_DATA
+      const saintSection = document.getElementById('modal-saint-section');
+      const saint = getSaintForEvent(ev);
+      if (saint && saintSection) {
+        saintSection.classList.remove('hidden');
+        saintSection.innerHTML = `
+          <div class="flex items-start gap-3">
+            <img
+              src="${saint.image}"
+              alt="${saint.title}"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl object-cover border border-gold-300/80 shadow-sm shrink-0 bg-gold-100"
+              onerror="this.onerror=null; this.src='https://placehold.co/160x200/b48a3e/ffffff?text=Th%C3%A1nh';"
+            />
+            <div class="min-w-0 flex-1 space-y-1">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-gold-100 text-gold-900 dark:bg-gold-900/50 dark:text-gold-200">
+                <i class="ph-bold ph-image"></i> Hình ảnh các Thánh
+              </span>
+              <h4 class="font-serif font-bold text-sm text-slate-900 dark:text-white leading-snug">${saint.title}</h4>
+              <p class="text-[11px] font-medium text-gold-700 dark:text-gold-400">${saint.patron}</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${saint.bio}</p>
+          <div class="p-2.5 rounded-xl bg-gold-100/50 dark:bg-slate-800 border-l-2 border-gold-500 text-xs italic text-slate-800 dark:text-slate-200">
+            "${saint.quote}"
+          </div>
+          <div class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-900/60 p-2.5 rounded-xl border border-gold-200/60 dark:border-slate-700">
+            <i class="ph-bold ph-lightbulb text-gold-600 dark:text-gold-400 text-sm shrink-0 mt-0.5"></i>
+            <span><b class="text-gold-800 dark:text-gold-300">Điều noi gương:</b> ${saint.lesson}</span>
+          </div>
+        `;
+      } else if (saintSection) {
+        saintSection.classList.add('hidden');
+        saintSection.innerHTML = '';
+      }
 
       const notes = [];
       if (ev.type.includes('Cố định')) {
